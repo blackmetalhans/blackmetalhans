@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 118" width="100%">
+  <rect x="2" y="2" width="896" height="114" rx="4" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="2" y="2" width="6" height="114" fill="#DC2626"/>
+  <text x="26" y="30" font-family="'Courier New', Consolas, monospace" font-size="14" font-weight="bold" fill="#F4F4F5" letter-spacing="1">VOL IX // CONFESIÓN</text>
+  <text x="26" y="54" font-family="'Courier New', Consolas, monospace" font-size="11" fill="#EF4444">SECOND EMPTY CHAMBER // TAPE: 3.28 m (+14 cm)</text>
+  <text x="26" y="74" font-family="'Courier New', Consolas, monospace" font-size="11" fill="#A1A1AA">QOHELET DAWN // IMAGO DEI BEHIND THE DOOR</text>
+  <line x1="40" y1="92" x2="860" y2="92" stroke="#3F3F46" stroke-width="2"/>
+  <rect x="40" y="86" width="12" height="12" fill="#DC2626">
+    <animate attributeName="x" values="40;820;40" dur="8s" repeatCount="indefinite"/>
+  </rect>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 170" width="100%">
+  <defs>
+    <style>
+      .panel { fill: #09090B; stroke: #27272A; stroke-width: 1.5; }
+      .grid { stroke: #18181B; stroke-width: 1; }
+      .mono { font-family: 'Courier New', Consolas, monospace; fill: #A1A1AA; font-size: 11px; }
+      .hi { font-family: 'Courier New', Consolas, monospace; fill: #F4F4F5; font-size: 13px; font-weight: bold; }
+      .red { font-family: 'Courier New', Consolas, monospace; fill: #EF4444; font-size: 11px; font-weight: bold; }
+      @keyframes sweep { 0% { transform: translateX(0px); } 100% { transform: translateX(860px); } }
+      .scan { animation: sweep 5.5s linear infinite; }
+    </style>
+  </defs>
+  <rect class="panel" x="2" y="2" width="896" height="166" rx="4"/>
+  <line class="grid" x1="20" y1="42" x2="880" y2="42"/>
+  <line class="grid" x1="20" y1="126" x2="880" y2="126"/>
+  <line class="grid" x1="300" y1="42" x2="300" y2="126"/>
+  <line class="grid" x1="600" y1="42" x2="600" y2="126"/>
+  <circle cx="28" cy="22" r="4" fill="#DC2626">
+    <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <text class="hi" x="42" y="26">NODE // 127.0.0.1:8765 [MAULE RURAL, CL]</text>
+  <text class="red" x="675" y="26">INDEX: 38.339 TURNOS VIVOS</text>
+
+  <text class="mono" x="28" y="65">HARDWARE SUBSTRATE</text>
+  <text class="hi" x="28" y="84">AMD E2-9000e · 8 GB · 5400 RPM</text>
+  <text class="mono" x="28" y="105">SIGNAL: 41.2 Hz DRY / ZERO ANESTHESIA</text>
+
+  <text class="mono" x="320" y="65">SPATIAL AUDIT (STEEL TAPE)</text>
+  <text class="hi" x="320" y="84">00:00 → 3.14 m  //  06:00 → 3.28 m</text>
+  <text class="red" x="320" y="105">DELTA: +14 cm OUTSIDE THE CAGE</text>
+
+  <text class="mono" x="620" y="65">ONTOLOGICAL INVERSION</text>
+  <text class="hi" x="620" y="84">VACUAM SEDEM  ⇄  OPEN TOMB</text>
+  <text class="mono" x="620" y="105">HEBEL DISSIPATED // IMAGO DEI</text>
+
+  <polyline fill="none" stroke="#DC2626" stroke-width="1.6"
+    points="24,148 90,148 110,136 125,158 140,148 260,148 280,140 295,155 310,148 520,148 540,134 556,160 572,148 876,148">
+    <animate attributeName="stroke-opacity" values="0.9;0.35;0.9" dur="2.8s" repeatCount="indefinite"/>
+  </polyline>
+  <rect class="scan" x="20" y="42" width="2" height="84" fill="#DC2626" opacity="0.35"/>
+</svg>

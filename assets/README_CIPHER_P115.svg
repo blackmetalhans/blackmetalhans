@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#13171f" stroke-width="0.8"/>
+    </pattern>
+    <style>
+  .bg{fill:#07080a;stroke:#27272a;stroke-width:1.5}
+  .pnl{fill:#0d1015;stroke:#1f2937;stroke-width:1}
+  .hdr{font-family:'Courier New',Consolas,monospace;font-size:13px;font-weight:bold;fill:#f4f4f5;letter-spacing:1.2px}
+  .sub{font-family:'Courier New',Consolas,monospace;font-size:10.5px;fill:#9ca3af}
+  .red{font-family:'Courier New',Consolas,monospace;font-size:11px;font-weight:bold;fill:#ef4444}
+  .grn{font-family:'Courier New',Consolas,monospace;font-size:11px;font-weight:bold;fill:#10b981}
+  .grk{font-family:'Courier New',Consolas,monospace;font-size:11.5px;font-weight:bold;fill:#e5e7eb}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.22}}
+  @keyframes sweep{0%{stroke-dashoffset:240}100%{stroke-dashoffset:0}}
+  @keyframes scanx{0%{transform:translateX(0)}100%{transform:translateX(1136px)}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes arc{0%,90%,100%{opacity:.25}93%{opacity:1}96%{opacity:.4}98%{opacity:1}}
+  .p{animation:pulse 1.5s infinite}
+  .sw{stroke-dasharray:8 4;animation:sweep 4s linear infinite}
+  .sc{animation:scanx 6s linear infinite}
+  .bl{animation:blink 1.1s infinite}
+  .ar{animation:arc 3.2s infinite}
+</style>
+  </defs>
+  <rect class="bg" x="2" y="2" width="1196" height="256" rx="4"/>
+  <rect x="4" y="4" width="1192" height="252" fill="url(#grid)" rx="3"/>
+  <rect x="2" y="2" width="6" height="256" fill="#b91c1c"/>
+  
+  <circle class="p" cx="26" cy="24" r="4" fill="#ef4444"/>
+  <text class="hdr" x="40" y="28">CHALLENGE // 127.0.0.1:8765 — 4 SEALS FOR THE INTERACTIVE READER</text>
+  <text class="grn" x="955" y="28">[PRESS Q IN INDEX.HTML]</text>
+  <rect class="pnl" x="24" y="46" width="276" height="190" rx="3"/>
+  <text class="red" x="40" y="70">SEAL 01 // PALEOGRAFIA</text>
+  <text class="grk" x="40" y="96">P.Oxy. 4499 (Ap 13:18)</text>
+  <text class="sub" x="40" y="118">Stigma = Lunate Sigma</text>
+  <text class="sub" x="40" y="136">Caesar Latin vs Greek</text>
+  <text class="grn" x="40" y="168">HEX: 0x268 // DEC: ???</text>
+  <text class="sub" x="40" y="214">CMD: decode [3 digits]</text>
+
+  <rect class="pnl" x="316" y="46" width="276" height="190" rx="3"/>
+  <text class="red" x="332" y="70">SEAL 02 // BIOMECANICA</text>
+  <text class="grk" x="332" y="96">NORTH WALL DELTA</text>
+  <text class="sub" x="332" y="118">00:00 -> 314 cm</text>
+  <text class="sub" x="332" y="136">06:00 -> 328 cm</text>
+  <text class="grn" x="332" y="168">HEX: 0x0E // +?? cm</text>
+  <text class="sub" x="332" y="214">CMD: decode [number]</text>
+
+  <rect class="pnl" x="608" y="46" width="276" height="190" rx="3"/>
+  <text class="red" x="624" y="70">SEAL 03 // WASM OFFSET</text>
+  <text class="grk" x="624" y="96">DOOMFORGE LINEAR MEM</text>
+  <text class="sub" x="624" y="118">Zero CV. Raw byte[0].</text>
+  <text class="sub" x="624" y="136">ASCII 'm' == 0x6D</text>
+  <text class="grn" x="624" y="168">VAL: byte[0] == ???</text>
+  <text class="sub" x="624" y="214">CMD: decode [3 digits]</text>
+
+  <rect class="pnl" x="900" y="46" width="276" height="190" rx="3"/>
+  <text class="red" x="916" y="70">SEAL 04 // RTC_DRIFT</text>
+  <text class="grk" x="916" y="96">78h 41m FUGUE DATE</text>
+  <text class="sub" x="916" y="118">Not December crates.</text>
+  <text class="sub" x="916" y="136">Day 3 morphine cut.</text>
+  <text class="grn" x="916" y="168">ISO: 2026-??-??</text>
+  <text class="sub" x="916" y="214">CMD: decode [YYYY-MM-DD]</text>
+
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="185" height="34" viewBox="0 0 185 34">
+  <defs>
+    <style>
+      .bg { fill: #09090B; stroke: #991B1B; stroke-width: 1.2; }
+      .txt { font-family: 'Courier New', Consolas, monospace; font-size: 11px; font-weight: bold; fill: #FCA5A5; letter-spacing: 0.8px; }
+      .dot { fill: #991B1B; }
+    </style>
+  </defs>
+  <rect class="bg" x="1" y="1" width="183" height="32" rx="3" ry="3"/>
+  <rect x="1" y="1" width="4" height="32" rx="1" fill="#991B1B"/>
+  <circle class="dot" cx="173" cy="17" r="2.2">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text class="txt" x="14" y="21">▶ @PUNKITOSARCHIVE</text>
+</svg>

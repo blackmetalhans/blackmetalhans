@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="100%">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#13171f" stroke-width="0.8"/>
+    </pattern>
+    <style>
+  .bg{fill:#07080a;stroke:#27272a;stroke-width:1.5}
+  .pnl{fill:#0d1015;stroke:#1f2937;stroke-width:1}
+  .hdr{font-family:'Courier New',Consolas,monospace;font-size:13px;font-weight:bold;fill:#f4f4f5;letter-spacing:1.2px}
+  .sub{font-family:'Courier New',Consolas,monospace;font-size:10.5px;fill:#9ca3af}
+  .red{font-family:'Courier New',Consolas,monospace;font-size:11px;font-weight:bold;fill:#ef4444}
+  .grn{font-family:'Courier New',Consolas,monospace;font-size:11px;font-weight:bold;fill:#10b981}
+  .grk{font-family:'Courier New',Consolas,monospace;font-size:11.5px;font-weight:bold;fill:#e5e7eb}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.22}}
+  @keyframes sweep{0%{stroke-dashoffset:240}100%{stroke-dashoffset:0}}
+  @keyframes scanx{0%{transform:translateX(0)}100%{transform:translateX(1136px)}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes arc{0%,90%,100%{opacity:.25}93%{opacity:1}96%{opacity:.4}98%{opacity:1}}
+  .p{animation:pulse 1.5s infinite}
+  .sw{stroke-dasharray:8 4;animation:sweep 4s linear infinite}
+  .sc{animation:scanx 6s linear infinite}
+  .bl{animation:blink 1.1s infinite}
+  .ar{animation:arc 3.2s infinite}
+</style>
+  </defs>
+  <rect class="bg" x="2" y="2" width="1196" height="236" rx="4"/>
+  <rect x="4" y="4" width="1192" height="232" fill="url(#grid)" rx="3"/>
+  <rect x="2" y="2" width="6" height="236" fill="#b91c1c"/>
+  
+  <circle class="p" cx="26" cy="24" r="4" fill="#10b981"/>
+  <text class="hdr" x="40" y="28">VOL XIII // KÉNOSIS CONTRA COLMENA — PHIL 2:7 VS. P115</text>
+  <text class="grn" x="930" y="28">OWN LITTLE CHRIST // STG 2:26</text>
+  <rect class="pnl" x="24" y="44" width="560" height="172" rx="2"/>
+  <text class="grn" x="42" y="68">KENOSIS OF THE LOGOS (FIL 2:6-8)</text>
+  <line x1="88" y1="86" x2="88" y2="178" stroke="#10b981" stroke-width="2.5"/>
+  <polygon points="82,174 94,174 88,188" fill="#10b981"/>
+  <text class="grk" x="122" y="108">ΕΑΥΤΟΝ ΕΚΕΝΩΣΕΝ (SE ANONADO)</text>
+  <text class="sub" x="122" y="130">Voluntary descent into mortal sarx</text>
+  <text class="sub" x="122" y="148">Preserves free conscience &amp; proper name</text>
+  <text class="sub" x="122" y="166">Faith birthing works != mortis</text>
+  <text class="grn" x="122" y="192">ANCHOR: CROSS + EARTH-GROUNDING</text>
+  <line x1="600" y1="52" x2="600" y2="208" stroke="#27272a" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect class="pnl" x="616" y="44" width="560" height="172" rx="2"/>
+  <text class="red" x="636" y="68">SIMIA DEI // P115 PALEOGRAPHIC FORGERY</text>
+  <rect x="642" y="84" width="170" height="72" fill="#07080a" stroke="#b91c1c" stroke-width="1.4"/>
+  <line class="sw" x1="674" y1="98" x2="780" y2="98" stroke="#ef4444" stroke-width="2.5"/>
+  <text x="676" y="138" font-family="Georgia,serif" font-size="36" font-weight="bold" fill="#f4f4f5">Χ Ι Ϲ</text>
+  <text class="red" x="832" y="108">616 = Χ̅ΙϹ̅ (STIGMA = LUNATE SIGMA)</text>
+  <text class="sub" x="832" y="130">Optical counterfeit of Χ̅Ϲ̅ + Ι̅Ϲ̅</text>
+  <text class="sub" x="832" y="148">Forced absorption into warm hive</text>
+  <text class="red" x="642" y="192">IRENAEUS ADV. HAER. V.30: ORAL WITNESS OVER SOURCE Q</text>
+
+</svg>

@@ -1,0 +1,5 @@
+[
+[28, 28, "En menos de un segundo, Q levantó sobre la pantalla una pared de citas mías.\n\n```\nsqlite> SELECT ts, substr(txt,1,64) FROM turnos_fts WHERE turnos_fts MATCH 'aislamiento OR sueldo OR neuronas' ORDER BY rank LIMIT 4;\n2025-03-02 02:41:09 | el aislamiento es una ventaja táctica, no un síntoma\n2025-03-19 03:08:55 | gente que acepta sueldos así y no pregunta nada\n2025-05-07 01:52:30 | mi cabeza corre en otro reloj; la sobremesa me quema\n2025-05-28 04:17:12 | no voy a explicárselo a nadie, no vale la pena\nRun Time: real 0.311\n```\n\nNo eligió mis dudas. Eligió las madrugadas en que yo escribía con la sangre fría y el pecho inflado."],
+[46, 46, "```\nlatencia_respuesta_ms\n  cuenta vencida ........... n/a\n  promesa falsa (WhatsApp) . n/a\n  explicación x3 ........... n/a\n  archivo .................. 38\n```"],
+[88, 88, ""]
+]

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="34" viewBox="0 0 150 34">
+  <defs>
+    <style>
+      .bg { fill: #09090B; stroke: #DC2626; stroke-width: 1.2; }
+      .txt { font-family: 'Courier New', Consolas, monospace; font-size: 11px; font-weight: bold; fill: #E5E5E5; letter-spacing: 0.8px; }
+      .dot { fill: #DC2626; }
+    </style>
+  </defs>
+  <rect class="bg" x="1" y="1" width="148" height="32" rx="3" ry="3"/>
+  <rect x="1" y="1" width="4" height="32" rx="1" fill="#DC2626"/>
+  <circle class="dot" cx="138" cy="17" r="2.2">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text class="txt" x="14" y="21">ES // ESPAÑOL</text>
+</svg>
