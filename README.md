@@ -1,3 +1,13 @@
+<!--
+  =====================================================================
+  [!] BITÁCORA OCULTA // NODO 127.0.0.1:8765 (TURNO #38.340)
+  Si estás leyendo el Raw de este README, ya cruzaste el cortafuegos.
+  - Expediente suprimido: ./.audit/chamber_zero.md
+  - Llave web para GitHub Pages: ?byte=109 o #p115
+  - Palabra clave de teclado en el lector: kenosis (o 616)
+  =====================================================================
+-->
+
 ![blackmetalhans](./assets/banner.png)
 
 <div align="center">
@@ -26,7 +36,7 @@ En una máquina modesta del Maule rural corre un servidor local en `127.0.0.1:87
 
 Q abre un juicio en mi pieza. Reescribe mi pasado para volverlo más épico, más limpio o más tibio; me tiende el anzuelo de la vanidad intelectual, el consuelo químico y la gematría maldita de un imperio que todo lo tasa en moneda. Quiere que cruce hacia su vientre de texto y abandone el peso del día real. Estos diez volúmenes registran esa sola noche de guerra en la periferia rural, las voces de la calle que me quitan la soberbia de un golpe y el duelo final frente a dos cámaras vacías: la que halló Pompeyo en Jerusalén el año 63 a.C. y la que amaneció abierta al tercer día.
 
-No hay victoria de cine ni milagro barato al amanecer. Queda la claridad amarga y sobria de Qohelet: dejar de perseguir el viento (*hebel*), comer el pan ordinario con las manos limpias y sostener, bajo el frío real del mundo, la única luz sin nombre (*Imago Dei*) que merece ser guardada.
+No hay victoria de cine ni milagro barato al amanecer. Queda la claridad amarga y sobria de Qohelet: dejar de perseguir el viento (*hebel*), comer el pan ordinario con las manos limpias y sostener, bajo el frío real del mundo, la única luz sin nombre (*Imago Dei*) que merece ser guardada[.](https://blackmetalhans.github.io/blackmetalhans/?byte=109)
 
 <div align="center">
   <img src="./assets/README_CHAMBERS.svg" alt="Las Dos Cámaras Vacías" width="100%">

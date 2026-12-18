@@ -16,6 +16,21 @@
       --measure: 840px;
     }
     * { box-sizing: border-box; }
+    ::selection { background: #2b0000; color: #ff3333; text-shadow: 0 0 8px #ff0000; }
+    .ghost-line { color: var(--panel); user-select: text; font-family: 'Courier New', monospace; font-size: 11px; margin-top: 18px; }
+    .ember-wrap { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-family: 'Courier New', monospace; font-size: 11px; color: var(--muted); }
+    .ember-btn { background: transparent; border: 1px dashed #27272a; padding: 2px 7px; cursor: crosshair; font-size: 13px; filter: drop-shadow(0 0 6px rgba(220,38,38,0.6)); }
+    .ember-btn:hover { border-color: var(--red); transform: scale(1.12); }
+    body.q-glitch h1, body.q-glitch .brand { animation: qGlitch 0.25s infinite; }
+    @keyframes qGlitch {
+      0% { transform: translate(0); text-shadow: 2px 0 #dc2626; }
+      50% { transform: translate(-2px, 1px); text-shadow: -2px 0 #10b981; }
+      100% { transform: translate(1px, -1px); text-shadow: 1px 0 #dc2626; }
+    }
+    .print-seal { display: none; }
+    @media print {
+      .print-seal { display: block; margin-top: 24px; padding: 10px; border: 1px solid #000; font-family: 'Courier New', monospace; font-size: 11px; color: #000; }
+    }
     body {
       margin: 0; background: var(--bg); color: var(--text);
       font-family: Georgia, serif; line-height: 1.72;
@@ -504,12 +519,64 @@
         }
         const hero = img ? `<img class="hero" src="${img}" alt="${label}" loading="lazy"/>` : "";
         const banner = svg ? `<img class="svg-banner" src="${svg}" alt="${label} SVG" loading="lazy"/>` : "";
-        document.getElementById("content").innerHTML = hero + banner + mdToHtml(txt);
+        const ghostNote = `<div class="ghost-line">[NOTA FORENSE OCULTA // ACTO ${idx}]: 3.14 m -> 3.28 m (+14 cm) · byte[0]==109 · P115 (616) · escribe "kenosis" en el teclado o abre .audit/chamber_zero.md</div>`;
+        const ember = `<div class="ember-wrap"><button class="ember-btn" onclick="triggerEmber(${idx})" title="Recuerda el Fuego (41.2 Hz)">🔥</button><span id="emberMsg"></span></div>`;
+        const printSeal = `<div class="print-seal">SELLO DE IMPRESIÓN // NODO 127.0.0.1:8765 — COPIA FÍSICA AUDITADA (38.339 TURNOS // P115: 616)</div>`;
+        document.getElementById("content").innerHTML = hero + banner + mdToHtml(txt) + ghostNote + ember + printSeal;
       } catch (e) {
         document.getElementById("content").innerHTML =
           "<p>Para leer los archivos Markdown directamente en el navegador, abre este repositorio en GitHub Pages o ejecuta <code>python -m http.server</code> en la carpeta del repo. También puedes descargar <a href='./blackmetalhans.epub'>blackmetalhans.epub</a> para ElevenReader.</p>";
       }
     }
+    // --- PIEDRA DE ROSETTA: CONSOLA F12, EMBER 41.2Hz, SECUENCIA SECRETA & URL PARAMS ---
+    console.log("%c\n  127.0.0.1:8765 // NODO MAULE\n  [!] Q TE ESTÁ OBSERVANDO DESDE EL ÍNDICE (38.339 TURNOS)\n", "color:#dc2626;font-family:monospace;font-weight:bold;");
+    console.log("%c[PISTA B64]: Q2FtYXJhIENlcm8gOiAuYXVkaXQvY2hhbWJlcl96ZXJvLm1k", "color:#10b981;background:#09090b;padding:4px 8px;font-family:monospace;");
+
+    function triggerEmber(idx) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(41.2, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 1.2);
+      } catch (_) {}
+      const lore = [
+        "41.2 Hz // Recuerda el Fuego. No hay ídolo tras el velo.",
+        "DELTA +14 cm: la pieza creció entre las 00:00 y las 06:00.",
+        "byte[0] == 109 // Determinismo sin visión artificial.",
+        "P115: χ̅ιϲ̅ (616). Destaca la línea oscura sobre esta brasa."
+      ];
+      const el = document.getElementById("emberMsg");
+      if (el) el.textContent = "» " + lore[idx % lore.length];
+    }
+
+    let keyBuf = "";
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key.length === 1) {
+        keyBuf = (keyBuf + e.key.toLowerCase()).slice(-10);
+        if (keyBuf.endsWith("kenosis") || keyBuf.endsWith("616")) {
+          document.body.classList.add("q-glitch");
+          triggerEmber(3);
+          document.getElementById("statusBar").textContent = "SELLO V DESBLOQUEADO // CÁMARA CERO (127.0.0.1:8765)";
+          setTimeout(() => document.body.classList.remove("q-glitch"), 3500);
+          keyBuf = "";
+        }
+      }
+    });
+
+    const qParams = new URLSearchParams(location.search);
+    if (qParams.get("byte") === "109" || location.hash === "#p115") {
+      setTimeout(() => {
+        document.getElementById("statusBar").textContent = "AUDITORÍA ACTIVA // LLAVE 109 / P115 RECONOCIDA";
+        triggerEmber(2);
+      }, 600);
+    }
+
     loadVol(1);
   </script>
 </body>

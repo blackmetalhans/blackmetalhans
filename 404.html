@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 // CÁMARA VACÍA // 127.0.0.1:8765</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; background: #08080a; color: #e4e4e7;
+      font-family: 'Courier New', monospace; display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    ::selection { background: #2b0000; color: #ff3333; text-shadow: 0 0 8px #ff0000; }
+    .box {
+      max-width: 640px; width: 100%; background: #101013; border: 1px solid #27272a;
+      border-top: 2px solid #dc2626; padding: 26px 28px; border-radius: 4px;
+      box-shadow: 0 0 40px rgba(220,38,38,0.12);
+    }
+    h1 { margin: 0 0 10px; font-size: 18px; color: #dc2626; letter-spacing: 1px; }
+    p { font-size: 13px; line-height: 1.7; color: #a1a1aa; }
+    .ghost { color: #101013; user-select: text; font-size: 12px; }
+    .log {
+      background: #09090b; border: 1px solid #1f1f23; padding: 12px; margin: 16px 0;
+      font-size: 12px; color: #10b981; min-height: 54px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    a, button {
+      background: #101013; color: #e4e4e7; border: 1px solid #27272a; padding: 8px 14px;
+      font-family: inherit; font-size: 12px; text-decoration: none; cursor: pointer;
+    }
+    a:hover, button:hover { border-color: #dc2626; color: #fff; box-shadow: 0 0 10px rgba(220,38,38,0.3); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>[404 // SEGUNDA CÁMARA VACÍA — NODO 127.0.0.1:8765]</h1>
+    <p>Pompeyo apartó el velo el año 63 a.C. y no halló estatua alguna. Tú apartaste esta ruta y tampoco hay ídolo aquí.</p>
+    <div class="log" id="qLog">&gt; AUDITANDO RUTA SOLICITADA...</div>
+    <p class="ghost">SELLO DE ACCESO OCULTO: vuelve al lector con ?byte=109 o escribe "kenosis" en el teclado para abrir el quinto sello.</p>
+    <div class="actions">
+      <a href="./index.html?byte=109">[ VOLVER AL NODO CON LLAVE 109 ]</a>
+      <button onclick="askQ()">[ INTERROGAR A Q ]</button>
+    </div>
+  </div>
+  <script>
+    const path = location.pathname;
+    const msgs = [
+      "> Q: \"" + path + "\" no existe en el índice de 38.339 turnos. Pero tu curiosidad sí quedó registrada.",
+      "> QOHELET: Hebel. Todo es viento, menos la distancia exacta: 3.14 m -> 3.28 m (+14 cm).",
+      "> P115: χ̅ιϲ̅ (616). El imperio cobra en moneda; la piedra vacía no cobra nada.",
+      "> PISTA: Destaca el espacio oscuro debajo de esta caja con el mouse."
+    ];
+    let i = 0;
+    document.getElementById("qLog").textContent = msgs[0];
+    function askQ() {
+      i = (i + 1) % msgs.length;
+      document.getElementById("qLog").textContent = msgs[i];
+    }
+  </script>
+</body>
+</html>
