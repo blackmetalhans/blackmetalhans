@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0x378 // PSEPHIZO_888.LOG // blackmetalhans</title>
+  <style>
+    :root {
+      --bg: #07080A; --panel: #0C0D11; --border: #27272A; --text: #E4E4E7;
+      --muted: #71717A; --red: #EF4444; --crimson: #B91C1C; --amber: #F59E0B; --grn: #10B981;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: "Courier New", Consolas, monospace; font-size: 13px; line-height: 1.55; min-height: 100vh;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.22) 3px, rgba(0,0,0,0.22) 4px);
+      z-index: 999;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+    header {
+      border: 1px solid var(--border); border-left: 4px solid var(--crimson);
+      background: var(--panel); padding: 16px 20px; margin-bottom: 18px;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 10px;
+    }
+    .dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red); margin-right: 6px; animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 2px; color: #F4F4F5; }
+    .sub { color: var(--muted); font-size: 12px; margin: 0; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .nav a {
+      color: var(--text); text-decoration: none; border: 1px solid var(--border);
+      padding: 4px 10px; font-size: 11px; background: #09090B; transition: border-color .15s, color .15s;
+    }
+    .nav a:hover { border-color: var(--red); color: var(--red); }
+    .notice {
+      border: 1px solid #3F3F46; border-left: 3px solid var(--amber);
+      background: #0A0A0D; padding: 10px 14px; font-size: 11.5px; color: #D4D4D8; margin-bottom: 20px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px; margin-bottom: 20px;
+    }
+    .card { border: 1px solid var(--border); background: var(--panel); padding: 14px 16px; }
+    .card h2 {
+      margin: 0 0 8px; font-size: 12px; letter-spacing: 1.2px; color: var(--red);
+      border-bottom: 1px solid #1E1E24; padding-bottom: 6px;
+    }
+    .kv {
+      display: flex; justify-content: space-between; border-bottom: 1px dashed #1C1C22;
+      padding: 3px 0; font-size: 12px; gap: 8px;
+    }
+    .kv:last-child { border-bottom: none; }
+    .k { color: var(--muted); }
+    .v { color: #F4F4F5; font-weight: bold; text-align: right; }
+    .v.grn { color: var(--grn); }
+    .v.red { color: var(--red); }
+    .v.amb { color: var(--amber); }
+    .terminal { border: 1px solid var(--border); background: #050507; padding: 16px; margin-bottom: 22px; }
+    .term-head {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; color: var(--muted);
+      font-size: 11px; border-bottom: 1px solid #1E1E24; padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .prompt-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 10px;
+      border-top: 1px solid #1E1E24; padding-top: 10px;
+    }
+    .ps { color: var(--red); font-weight: bold; white-space: nowrap; }
+    input[type="text"] {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #F4F4F5; font-family: inherit; font-size: 13px;
+    }
+    button {
+      background: #0C0D11; color: var(--text); border: 1px solid var(--border);
+      padding: 4px 10px; font-family: inherit; font-size: 11px; cursor: pointer;
+    }
+    button:hover { border-color: var(--red); color: var(--red); }
+    #out {
+      min-height: 170px; max-height: 380px; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-word; font-size: 12px; color: #D4D4D8;
+    }
+    .line-dim { color: var(--muted); }
+    .line-grn { color: var(--grn); }
+    .line-red { color: var(--red); }
+    .line-amb { color: var(--amber); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    th, td { border: 1px solid #1E1E24; padding: 6px 8px; text-align: left; }
+    th { background: #09090B; color: var(--muted); font-size: 11px; letter-spacing: 0.8px; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 14px; font-size: 11px;
+      color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    footer a { color: #A1A1AA; text-decoration: none; }
+    footer a:hover { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <span><span class="dot"></span>NODE // 127.0.0.1:8765 // PSEPHIZO_888.LOG (39,390 TURNS)</span>
+        <span>0x378 · 0x268 · 0x6D · SEED 17072000</span>
+      </div>
+      <h1>888 // CIPHER, ISOPSEPHY &amp; STANDING-WAVE LEDGER</h1>
+      <p class="sub">Client-side Greek/Hebrew isopsephy, modular XOR arithmetic, and 863.6 mm standing-wave ratios.</p>
+      <nav class="nav">
+        <a href="./index.html">[CRT READER]</a>
+        <a href="./README.md">[INDEX]</a>
+        <a href="./CALCULATIONS.md">[CALCULATIONS]</a>
+        <a href="https://github.com/blackmetalhans/termina-mobile-admin-suite">[TERMINA v3.1]</a>
+        <a href="https://www.youtube.com/@PunkitosArchive">[@PUNKITOSARCHIVE]</a>
+      </nav>
+    </header>
+
+    <div class="notice">
+      <strong>SCOPE NOTE:</strong> Preloaded tokens are scoped to public handles, classical Greek/Hebrew roots, and physical measurements (<code>888</code>, <code>851</code>, <code>616</code>, <code>214</code>, <code>byte[0]==109</code>, <code>863.6 mm</code>). Zero network calls; everything evaluates locally in tab memory.
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>01 // ISOPSEPHY: 888 &amp; 851</h2>
+        <div class="kv"><span class="k">ΙΗΣΟΥΣ (24 × 37)</span><span class="v grn">888 (0x378)</span></div>
+        <div class="kv"><span class="k">ΧΑΝΣ (23 × 37)</span><span class="v amb">851 (0x353)</span></div>
+        <div class="kv"><span class="k">888 − 851</span><span class="v red">37 (0x25)</span></div>
+        <div class="kv"><span class="k">רוח (RUACH)</span><span class="v grn">214 (0xD6)</span></div>
+        <div class="kv"><span class="k">אמת (EMET)</span><span class="v">441 (21²)</span></div>
+        <div class="kv"><span class="k">ΚΟΛΙΝ</span><span class="v">180 (0xB4)</span></div>
+      </div>
+
+      <div class="card">
+        <h2>02 // P115 &amp; WITNESS OFFSETS</h2>
+        <div class="kv"><span class="k">P115 (χ̅ιϲ̅)</span><span class="v red">616 (0x268)</span></div>
+        <div class="kv"><span class="k">RECEPTUS (χξϲ)</span><span class="v">666 (0x29A)</span></div>
+        <div class="kv"><span class="k">888 − 616</span><span class="v">272 (0x110)</span></div>
+        <div class="kv"><span class="k">BYTE[0] ('m')</span><span class="v grn">109 (0x6D)</span></div>
+        <div class="kv"><span class="k">ROOM DELTA</span><span class="v">314 → 328 cm (+14)</span></div>
+        <div class="kv"><span class="k">CUT I / CUT II</span><span class="v">06-19 / 12-29</span></div>
+      </div>
+
+      <div class="card">
+        <h2>03 // BRIDGE WINDOW (863.6 MM)</h2>
+        <div class="kv"><span class="k">λ(B0) ↔ T(5400)</span><span class="v grn">11.11 m / 11.11 ms</span></div>
+        <div class="kv"><span class="k">PICKUP WINDOW</span><span class="v amb">78.0 – 108.0 mm</span></div>
+        <div class="kv"><span class="k">L / 8 (ENTRY)</span><span class="v grn">107.95 mm</span></div>
+        <div class="kv"><span class="k">L / 9 · L / 10</span><span class="v">95.96 · 86.36 mm</span></div>
+        <div class="kv"><span class="k">L / 11 (EXIT)</span><span class="v">78.51 mm</span></div>
+        <div class="kv"><span class="k">FRET 4 (n = 6)</span><span class="v red">114.24 mm</span></div>
+      </div>
+
+      <div class="card">
+        <h2>04 // VECTOR SEED 17072000</h2>
+        <div class="kv"><span class="k">AXES (NON-EXCL.)</span><span class="v grn">8 (Σ⁻¹, ρ &lt; 0)</span></div>
+        <div class="kv"><span class="k">EUCLID ||z||₂</span><span class="v">7.19 σ</span></div>
+        <div class="kv"><span class="k">MAHALANOBIS D_M</span><span class="v amb">8.12 σ</span></div>
+        <div class="kv"><span class="k">SEED mod 109</span><span class="v">93 (0x5D)</span></div>
+        <div class="kv"><span class="k">SEED mod 888</span><span class="v">200 (0xC8)</span></div>
+        <div class="kv"><span class="k">ORACLE ENTROPY</span><span class="v">2.119 bits</span></div>
+      </div>
+
+      <div class="card">
+        <h2>06 // THRESHOLD Δ109 &amp; CHAMBER</h2>
+        <div class="kv"><span class="k">ΧΑΝΣ + 4</span><span class="v grn">ΚΛΕΩ (855)</span></div>
+        <div class="kv"><span class="k">BASE BYTE[0]</span><span class="v">109 ('m')</span></div>
+        <div class="kv"><span class="k">OFFSET VECTOR</span><span class="v amb">[-10, -1, -8, +2]</span></div>
+        <div class="kv"><span class="k">SOLSTICE OUTSIDE</span><span class="v">2021-12-22</span></div>
+        <div class="kv"><span class="k">BRIDGE RELEASE</span><span class="v grn">L/8 · 280–850 ms</span></div>
+        <div class="kv"><span class="k">CHAMBER GATE</span><span class="v"><a href="./umbra.html" style="color:#10b981;text-decoration:none;">./umbra.html →</a></span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h2>05 // PRECOMPUTED PUBLIC ALIAS LEDGER (LIVE JS VERIFICATION)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>TOKEN</th>
+            <th>LEN</th>
+            <th>ISOPSEPHY / A1Z26</th>
+            <th>CODE SUM</th>
+            <th>HEX</th>
+            <th>MOD 888</th>
+            <th>MOD 616</th>
+            <th>XOR 0x6D</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+
+    <div class="terminal">
+      <div class="term-head">
+        <span>PSEPHIZO // LOCAL SANDBOX (ASCII · GREEK · HEBREW)</span>
+        <span>CMD: calc &lt;text&gt; | clue | umbra | seed [n] | bridge | xor &lt;text&gt; [0x6D] | 888 | clear</span>
+      </div>
+      <div id="out"></div>
+      <div class="prompt-row">
+        <span class="ps">8765&gt;</span>
+        <input id="cmd" type="text" placeholder="calc ΧΑΝΣ   or   calc רוח   or   bridge" autocomplete="off" spellcheck="false">
+        <button id="run">RUN</button>
+      </div>
+    </div>
+
+    <footer>
+      <span>Hans / Punkito · Zero cookies · Zero telemetry · 39,390 SQLite WAL turns</span>
+      <span>
+        <a href="./index.html">index.html</a> ·
+        <a href="./umbra.html">umbra.html</a> ·
+        <a href="./CALCULATIONS.md">CALCULATIONS</a> ·
+        <a href="./.audit/curtain_ledger.md">curtain_ledger</a> ·
+        <a href="./index.html?byte=109">?byte=109</a>
+      </span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { computeLedgerToken, bridgeTable } from "./assets/core/psephizo.js?v=172";
+
+    const PUBLIC_TOKENS = [
+      "ΙΗΣΟΥΣ",
+      "ΧΑΝΣ",
+      "ΚΛΕΩ",
+      "רוח",
+      "blackmetalhans",
+      "punkito",
+      "kenosis",
+      "doomforge",
+      "termina",
+      "127.0.0.1:8765"
+    ];
+
+    const tbody = document.getElementById("ledger-body");
+    PUBLIC_TOKENS.forEach((tok) => {
+      const r = computeLedgerToken(tok);
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        `<td><strong>${r.token}</strong></td>` +
+        `<td>${r.len}</td>` +
+        `<td>${r.iso} <span class="line-dim">[${r.mode}]</span></td>` +
+        `<td>${r.codeSum}</td>` +
+        `<td>${r.hexVal}</td>` +
+        `<td>${r.mod888}</td>` +
+        `<td>${r.mod616}</td>` +
+        `<td>${r.xorSum}</td>`;
+      tbody.appendChild(tr);
+    });
+
+    const out = document.getElementById("out");
+    const input = document.getElementById("cmd");
+    const runBtn = document.getElementById("run");
+
+    function log(text, cls) {
+      const div = document.createElement("div");
+      if (cls) div.className = cls;
+      div.textContent = text;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function banner() {
+      log("NODE 127.0.0.1:8765 // PSEPHIZO_888 SANDBOX READY [./assets/core/psephizo.js?v=172]", "line-grn");
+      log("Commands: calc <ASCII|Greek|Hebrew> | bridge | seed [17072000] | xor <text> [0x6D] | hex <text> | 888 | clear", "line-dim");
+      log("");
+    }
+
+    function exec(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      log("8765> " + trimmed, "line-red");
+
+      const parts = trimmed.split(/\s+/);
+      const op = parts[0].toLowerCase();
+      const rest = trimmed.slice(parts[0].length).trim();
+
+      if (op === "clear") { out.innerHTML = ""; banner(); return; }
+      if (op === "clue" || op === "delta") {
+        log("CLUE_LEDGER // ΚΛΕΩ = 855 = ΧΑΝΣ(851) + 4 | byte[0] = 109 + [-10, -1, -8, +2]", "line-grn");
+        log("Outside tunnel solstice: 2021-12-22 -> verify 4 lowercase letters at ./umbra.html", "line-amb");
+        log("");
+        return;
+      }
+      if (op === "umbra") {
+        log("Opening Cámara del Clavo -> ./umbra.html", "line-grn");
+        location.href = "./umbra.html";
+        return;
+      }
+      if (op === "888") {
+        log("888 (0x378) = 24 × 37 = 8 × 111  |  ΙΗΣΟΥΣ = 888", "line-grn");
+        log("851 (0x353) = 23 × 37            |  ΧΑΝΣ   = 851  (Δ888 = -37)", "line-amb");
+        log("214 (0xD6)  = 200 + 6 + 8        |  רוח    = 214", "");
+        log("616 (0x268) = P115 (χ̅ιϲ̅)        |  888 - 616 = 272 (0x110)", "");
+        log("");
+        return;
+      }
+      if (op === "bridge") {
+        log("SCALE L = 863.6 mm (34\") | BRIDGE PICKUP WINDOW = 78.0 .. 108.0 mm", "line-amb");
+        bridgeTable(863.6).forEach(({ n, mm }) => {
+          log(`  n = ${String(n).padStart(2, " ")} -> L/${n} = ${mm.toFixed(2)} mm`, n === 8 ? "line-grn" : "");
+        });
+        log(`  Fret 4 (L_eff = 685.44 mm), n = 6 -> ${(685.44 / 6).toFixed(2)} mm`, "line-dim");
+        log("");
+        return;
+      }
+      if (op === "seed") {
+        const n = parseInt(rest || "17072000", 10);
+        if (Number.isNaN(n)) { log("usage: seed [integer]", "line-red"); return; }
+        log(`SEED = ${n} (0x${n.toString(16).toUpperCase()})`, "line-amb");
+        log(`  mod 109 ('m') = ${n % 109}   |   mod 888 = ${n % 888}   |   mod 616 = ${n % 616}`, "line-grn");
+        log(`  mod 851       = ${n % 851}   |   mod 214 = ${n % 214}   |   mod 37  = ${n % 37}`, "");
+        log("");
+        return;
+      }
+      if (op === "hex") {
+        if (!rest) { log("usage: hex <text>", "line-dim"); return; }
+        const r = computeLedgerToken(rest);
+        log(`CODEPOINTS (${r.len}): ${r.hexBytes}`, "line-grn");
+        log("");
+        return;
+      }
+      if (op === "xor") {
+        const arg = parts[1];
+        const keyStr = parts[2] || "0x6D";
+        if (!arg) { log("usage: xor <text> [hexkey]", "line-dim"); return; }
+        const key = parseInt(keyStr, keyStr.startsWith("0x") ? 16 : 10);
+        if (Number.isNaN(key)) { log("invalid key (e.g. 0x6D or 109)", "line-red"); return; }
+        const xored = [];
+        let sum = 0;
+        for (let i = 0; i < arg.length; i++) {
+          const b = (arg.charCodeAt(i) & 0xFF) ^ (key & 0xFF);
+          sum += b;
+          xored.push(b.toString(16).padStart(2, "0").toUpperCase());
+        }
+        log(`XOR("${arg}", 0x${(key & 0xFF).toString(16).toUpperCase()}) = ${xored.join(" ")}`, "line-amb");
+        log(`XOR_SUM = ${sum} | (XOR_SUM mod 888) = ${sum % 888}`, "line-grn");
+        log("");
+        return;
+      }
+      const target = op === "calc" ? rest : trimmed;
+      if (!target) { log("usage: calc <text>", "line-dim"); return; }
+      const r = computeLedgerToken(target);
+      log(`TOKEN        : "${r.token}" (len=${r.len}, mode=${r.mode})`, "line-amb");
+      if (r.trace) log(`TRACE        : ${r.trace} = ${r.iso}`, "line-grn");
+      log(`ISOPSEPHY/A1 : ${r.iso}   |   Δ888 = ${r.iso - 888}   |   factor 37: ${(r.iso / 37).toFixed(4)}`, "");
+      log(`CODE_SUM     : ${r.codeSum} (${r.hexVal})   |   MOD 888 = ${r.mod888}   |   MOD 616 = ${r.mod616}`, "");
+      log(`XOR 0x6D SUM : ${r.xorSum}`, "line-dim");
+      log("");
+    }
+
+    runBtn.addEventListener("click", () => { exec(input.value); input.value = ""; input.focus(); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { exec(input.value); input.value = ""; }
+    });
+
+    banner();
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" role="img" aria-label="PLACA A // TALLER BARE-METAL DEL MAULE" data-timeline="A" data-oxide-seal="L/8=107.95mm" data-vault="./assets/core/oxide.bin">
+  <defs>
+    <pattern id="hatch_A" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#18181f" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="240" rx="6" fill="#07080a" stroke="#27272a" stroke-width="1.4"/>
+  <rect x="8" y="8" width="884" height="224" rx="4" fill="url(#hatch_A)" stroke="#1c1c22" stroke-width="0.8"/>
+
+  <!-- Geometric Square Iron Nail piercing all 4 concurrent layers at x=450 -->
+  <polygon points="442,14 458,14 455,22 453,196 450,226 447,196 445,22" fill="#181312" stroke="#b45309" stroke-width="1.2" opacity="0.92"/>
+  <line x1="450" y1="22" x2="450" y2="218" stroke="#10b981" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
+  <rect x="438" y="10" width="24" height="5" fill="#291d18" stroke="#b45309" stroke-width="1"/>
+
+  <!-- Corner registration ticks -->
+  <path d="M 16 28 L 16 16 L 28 16 M 872 16 L 884 16 L 884 28 M 16 212 L 16 224 L 28 224 M 872 224 L 884 224 L 884 212" fill="none" stroke="#10b981" stroke-width="1.2" opacity="0.75"/>
+
+  <text x="28" y="38" fill="#f4f4f5" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="bold" letter-spacing="1.4">PLACA A // TALLER BARE-METAL DEL MAULE</text>
+  <text x="28" y="55" fill="#a1a1aa" font-family="ui-monospace, Consolas, monospace" font-size="10">LÍNEA TEMPORAL A · DOS CORTES COEXISTENTES EN EL WAL (06-19 / 12-29)</text>
+
+  
+  <rect x="28" y="72" width="388" height="114" fill="#0b0c10" stroke="#27272a" stroke-width="1"/>
+  <polyline fill="none" stroke="#10b981" stroke-width="1.6" points="52,132.0 68,116.5 84,108.3 100,111.3 116,124.0 132,140.4 148,152.9 164,155.6 180,147.2 196,131.6 212,116.2 228,108.3 244,111.5 260,124.3 276,140.8 292,153.1 308,155.5 324,146.8 340,131.2 356,115.9 372,108.2 388,111.7 404,124.7"/>
+  <line x1="40" y1="132" x2="404" y2="132" stroke="#27272a" stroke-dasharray="4 4"/>
+  <text x="40" y="90" fill="#10b981" font-family="ui-monospace, monospace" font-size="10">CORTE I · 2026-06-19 · ESCARCHA · 78h 41m</text>
+  <text x="40" y="174" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="9.5">B0 = 30.87 Hz (11.11 m) ↔ 5400 RPM (11.11 ms)</text>
+
+  <rect x="484" y="72" width="388" height="114" fill="#0b0c10" stroke="#27272a" stroke-width="1"/>
+  <text x="498" y="94" fill="#f4f4f5" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">CORTE II · 2026-12-29 · TOMATES VERDES</text>
+  <text x="498" y="116" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· AMD E2-9000e (10W) · Win32 gdi32.dll · $0 CLP</text>
+  <text x="498" y="134" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· 4/4 apelaciones 2026 · carpeta Q&amp;F sin decreto</text>
+  <text x="498" y="152" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· Escala 863.6 mm · ventana puente 78–108 mm (L/8)</text>
+  <text x="498" y="170" fill="#10b981" font-family="ui-monospace, monospace" font-size="9.5">· El armónico solo suena cuando el dedo suelta.</text>
+
+
+  <line x1="24" y1="202" x2="876" y2="202" stroke="#27272a" stroke-width="0.9"/>
+  <text x="28" y="218" fill="#10b981" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="bold">EJE 1..8 · SEED 17072000 · D_M = 8.12σ</text>
+  <text x="872" y="218" fill="#71717a" font-family="ui-monospace, Consolas, monospace" font-size="9.5" text-anchor="end">OXIDE_AXIS: X=450 · LAYER 1/4</text>
+</svg>

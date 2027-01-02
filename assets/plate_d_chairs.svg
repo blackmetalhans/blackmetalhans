@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" role="img" aria-label="PLACA D // RELEVO AUSTRAL Y CUATRO SILLAS" data-timeline="D" data-oxide-seal="seed=17072000" data-vault="./assets/core/oxide.bin">
+  <defs>
+    <pattern id="hatch_D" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#18181f" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="240" rx="6" fill="#07080a" stroke="#27272a" stroke-width="1.4"/>
+  <rect x="8" y="8" width="884" height="224" rx="4" fill="url(#hatch_D)" stroke="#1c1c22" stroke-width="0.8"/>
+
+  <!-- Geometric Square Iron Nail piercing all 4 concurrent layers at x=450 -->
+  <polygon points="442,14 458,14 455,22 453,196 450,226 447,196 445,22" fill="#181312" stroke="#b45309" stroke-width="1.2" opacity="0.92"/>
+  <line x1="450" y1="22" x2="450" y2="218" stroke="#a78bfa" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
+  <rect x="438" y="10" width="24" height="5" fill="#291d18" stroke="#b45309" stroke-width="1"/>
+
+  <!-- Corner registration ticks -->
+  <path d="M 16 28 L 16 16 L 28 16 M 872 16 L 884 16 L 884 28 M 16 212 L 16 224 L 28 224 M 872 224 L 884 224 L 884 212" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0.75"/>
+
+  <text x="28" y="38" fill="#f4f4f5" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="bold" letter-spacing="1.4">PLACA D // RELEVO AUSTRAL Y CUATRO SILLAS</text>
+  <text x="28" y="55" fill="#a1a1aa" font-family="ui-monospace, Consolas, monospace" font-size="10">LÍNEA TEMPORAL D · CUATRO PODERES EXCLUYENTES EN UNA MISMA MESA</text>
+
+  
+  <rect x="28" y="72" width="388" height="114" fill="#0b0c10" stroke="#27272a" stroke-width="1"/>
+  <text x="42" y="94" fill="#a78bfa" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">RELEVO SUBANTÁRTICO · 1979 / 1982</text>
+  <text x="42" y="116" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· Operador Damián Orellana · Cinta 14-B (ciclo 11 s)</text>
+  <text x="42" y="134" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· Lázaro Vidal / Mateo Cárdenas · Isla Desolación</text>
+  <text x="42" y="152" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· Señal sin decaimiento bajo hielo austral</text>
+  <text x="42" y="172" fill="#71717a" font-family="ui-monospace, monospace" font-size="9">Espejos 100% originales · cero personajes prestados</text>
+
+  <rect x="484" y="72" width="388" height="114" fill="#0b0c10" stroke="#27272a" stroke-width="1"/>
+  <text x="498" y="94" fill="#a78bfa" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">SITIO DE LAS CUATRO SILLAS (VOL. XIV)</text>
+  <rect x="498" y="106" width="174" height="30" fill="#111116" stroke="#3f3f46" stroke-width="0.9"/>
+  <text x="585" y="125" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">I. VIGILANCIA LUNAR</text>
+  <rect x="684" y="106" width="174" height="30" fill="#111116" stroke="#3f3f46" stroke-width="0.9"/>
+  <text x="771" y="125" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">II. ALTAS VOLUNTADES</text>
+  <rect x="498" y="144" width="174" height="30" fill="#111116" stroke="#3f3f46" stroke-width="0.9"/>
+  <text x="585" y="163" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">III. HIERRO ARTILLERO</text>
+  <rect x="684" y="144" width="174" height="30" fill="#111116" stroke="#3f3f46" stroke-width="0.9"/>
+  <text x="771" y="163" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">IV. VERDE ARTIFICIAL</text>
+
+
+  <line x1="24" y1="202" x2="876" y2="202" stroke="#27272a" stroke-width="0.9"/>
+  <text x="28" y="218" fill="#a78bfa" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="bold">CUATRO SILLAS SIN ATACARSE · UN SOLO CLAVO AL CENTRO</text>
+  <text x="872" y="218" fill="#71717a" font-family="ui-monospace, Consolas, monospace" font-size="9.5" text-anchor="end">OXIDE_AXIS: X=450 · LAYER 4/4</text>
+</svg>

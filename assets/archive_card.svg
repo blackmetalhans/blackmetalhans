@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="100%">
+  <defs>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#13171F" stroke-width="0.8"/>
+    </pattern>
+    <style>
+      .bg { fill: #07080A; stroke: #27272A; stroke-width: 1.5; }
+      .k { font-family: 'Courier New', Consolas, monospace; fill: #71717A; font-size: 10.5px; letter-spacing: 1px; }
+      .v { font-family: 'Courier New', Consolas, monospace; fill: #F4F4F5; font-size: 13.5px; font-weight: bold; }
+      .r { font-family: 'Courier New', Consolas, monospace; fill: #EF4444; font-size: 10.5px; font-weight: bold; letter-spacing: 0.8px; }
+      .em { font-family: 'Courier New', Consolas, monospace; fill: #10B981; font-size: 10.5px; font-weight: bold; letter-spacing: 0.8px; }
+      @keyframes sweepx { 0% { transform: translateX(0px); } 100% { transform: translateX(1152px); } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      .sx { animation: sweepx 6.2s linear infinite; }
+      .bk { animation: blink 1.5s infinite; }
+    </style>
+  </defs>
+  <rect class="bg" x="2" y="2" width="1196" height="166" rx="4"/>
+  <rect x="4" y="4" width="1192" height="162" fill="url(#g)" rx="3"/>
+
+  <!-- Column separators -->
+  <line x1="20" y1="38" x2="1180" y2="38" stroke="#27272A" stroke-width="1"/>
+  <line x1="20" y1="120" x2="1180" y2="120" stroke="#27272A" stroke-width="1"/>
+  <line x1="310" y1="38" x2="310" y2="120" stroke="#18181B" stroke-width="1"/>
+  <line x1="600" y1="38" x2="600" y2="120" stroke="#18181B" stroke-width="1"/>
+  <line x1="890" y1="38" x2="890" y2="120" stroke="#18181B" stroke-width="1"/>
+
+  <!-- Header -->
+  <circle class="bk" cx="30" cy="21" r="3.5" fill="#DC2626"/>
+  <text class="v" x="42" y="25" font-size="12">ARCHIVE LEDGER // 127.0.0.1:8765</text>
+  <text class="em" x="980" y="25">STATUS: ACTIVE / ZERO CLOUD</text>
+
+  <!-- Col 1 -->
+  <text class="k" x="30" y="60">RUNTIME SUBSTRATE</text>
+  <text class="v" x="30" y="81">AMD E2-9000e · 8 GB</text>
+  <text class="k" x="30" y="102">5400 RPM HDD · WIN32/GDI</text>
+
+  <!-- Col 2 -->
+  <text class="k" x="328" y="60">LOCAL INDEX</text>
+  <text class="v" x="328" y="81">39,390 TURNS LIVE</text>
+  <text class="r" x="328" y="102">SQLite WAL + FTS5</text>
+
+  <!-- Col 3 -->
+  <text class="k" x="618" y="60">MEMORY &amp; SIGNAL</text>
+  <text class="v" x="618" y="81">byte[0]==109 · 41.2 Hz</text>
+  <text class="k" x="618" y="102">WASM LINEAR / DRY E1</text>
+
+  <!-- Col 4 -->
+  <text class="k" x="908" y="60">CANON &amp; CIPHER</text>
+  <text class="v" x="908" y="81">XV VOLS · P115 / 888</text>
+  <text class="r" x="908" y="102">0x268 · 0x378 · 3.14→3.28m</text>
+
+  <!-- Bottom 41.2 Hz dry waveform -->
+  <polyline fill="none" stroke="#DC2626" stroke-width="1.5"
+    points="24,144 120,144 136,133 148,155 162,144 340,144 358,136 372,152 386,144 610,144 628,131 644,157 660,144 920,144 934,136 946,152 960,144 1176,144">
+    <animate attributeName="stroke-opacity" values="0.9;0.35;0.9" dur="2.8s" repeatCount="indefinite"/>
+  </polyline>
+  <rect class="sx" x="22" y="38" width="2" height="82" fill="#DC2626" opacity="0.32"/>
+</svg>

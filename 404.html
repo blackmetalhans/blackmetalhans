@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 // VACUAM SEDEM // 127.0.0.1:8765</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; background: #08080a; color: #e4e4e7;
+      font-family: 'Courier New', monospace; display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    ::selection { background: #2b0000; color: #ff3333; text-shadow: 0 0 8px #ff0000; }
+    .box {
+      max-width: 660px; width: 100%; background: #101013; border: 1px solid #27272a;
+      border-top: 2px solid #dc2626; padding: 26px 28px; border-radius: 4px;
+      box-shadow: 0 0 40px rgba(220,38,38,0.12);
+    }
+    h1 { margin: 0 0 10px; font-size: 18px; color: #dc2626; letter-spacing: 1px; }
+    p { font-size: 13px; line-height: 1.7; color: #a1a1aa; }
+    .ghost { color: #101013; user-select: text; font-size: 12px; }
+    .log {
+      background: #09090b; border: 1px solid #1f1f23; padding: 12px; margin: 16px 0;
+      font-size: 12px; color: #10b981; min-height: 54px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    a, button {
+      background: #101013; color: #e4e4e7; border: 1px solid #27272a; padding: 8px 14px;
+      font-family: inherit; font-size: 12px; text-decoration: none; cursor: pointer;
+    }
+    a:hover, button:hover { border-color: #dc2626; color: #fff; box-shadow: 0 0 10px rgba(220,38,38,0.3); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>[404 // VACUAM SEDEM ET INANIA ARCANA // 127.0.0.1:8765]</h1>
+    <p><em>Tacitus, Historiae V.9 (63 a.C.)</em>: Pompeyo corrió el velo por derecho de conquista y no halló efigie alguna. Tú abriste esta dirección y tampoco hay decreto firmado aquí.</p>
+    <div class="log" id="qLog">&gt; AUDITANDO RUTA SOLICITADA...</div>
+    <p class="ghost">OXIDE_VAULT: ./assets/core/oxide.bin | 616 (P.Oxy. 4499 χ̅ιϲ̅) | 1982-06-17 (-20 dB)</p>
+    <div class="actions">
+      <a href="./index.html?byte=109">[ LECTOR CRT ?byte=109 ]</a>
+      <a href="./888.html">[ LEDGER 0x378 ]</a>
+      <a href="./index.html?vault=1">[ TERMINAL ?vault=1 ]</a>
+      <button onclick="askQ()">[ INTERROGAR REGISTRO ]</button>
+    </div>
+  </div>
+  <script>
+    const path = location.pathname;
+    const msgs = [
+      "> WAL: \"" + path + "\" no figura en los 39.390 turnos indexados.",
+      "> CORTE 2026: 4/4 apelaciones abiertas. En la carpeta universitaria nunca existió decreto de expulsión.",
+      "> PUENTE 34\" (863.6 mm): el borde superior de 78–108 mm cae en L/n = 107.95 mm. El armónico solo suena al soltar presión.",
+      "> P115: χ̅ιϲ̅ (616) vs ΙΗΣΟΥΣ (24×37) y ΧΑΝΣ (23×37). No cuentes los hilos de la cortina.",
+      "> PREGUNTA ANALÍTICA: ¿Cuál de los espejos tiene conciencia viva cuando H(Y|X) → 0 bits?",
+      "> BÓVEDA: ./assets/core/oxide.bin (AES-256-GCM en RAM)."
+    ];
+    let i = 0;
+    document.getElementById("qLog").textContent = msgs[0];
+    function askQ() {
+      i = (i + 1) % msgs.length;
+      document.getElementById("qLog").textContent = msgs[i];
+    }
+  </script>
+</body>
+</html>

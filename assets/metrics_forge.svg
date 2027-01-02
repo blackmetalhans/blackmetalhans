@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210" role="img" aria-label="Bare-Metal Hard Metrics Panel" data-ruach="214" data-oxide="OXD1">
+  <rect width="900" height="210" rx="10" fill="#0b0d14" stroke="#23293d" stroke-width="1.5"/>
+  <text x="28" y="32" fill="#f4efe6" font-family="ui-monospace, monospace" font-size="12.5" font-weight="bold" letter-spacing="1">VERIFIED WORKSHOP METRICS // ZERO-SMOKE BENCHMARK SNAPSHOT</text>
+
+  <rect x="26" y="48" width="202" height="138" rx="7" fill="#121624" stroke="#2c344e" stroke-width="1.2"/>
+  <text x="40" y="72" fill="#05d9e8" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">ACOUSTIC ↔ DISK MIRROR</text>
+  <text x="40" y="106" fill="#ffffff" font-family="ui-monospace, monospace" font-size="22" font-weight="bold">11.11</text>
+  <text x="40" y="128" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">λ(B0 30.87Hz) = 11.11 m</text>
+  <text x="40" y="144" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">T(5400 RPM)   = 11.11 ms</text>
+  <text x="40" y="168" fill="#39ff14" font-family="ui-monospace, monospace" font-size="9">Delta: 0.0075% exact physics</text>
+
+  <rect x="242" y="48" width="202" height="138" rx="7" fill="#121624" stroke="#2c344e" stroke-width="1.2"/>
+  <text x="256" y="72" fill="#ff2a6d" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">LIGHTWEIGHT DATAMINER</text>
+  <text x="256" y="106" fill="#ffffff" font-family="ui-monospace, monospace" font-size="22" font-weight="bold">775 KB</text>
+  <text x="256" y="128" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">APK baseline: 1,372 MB</text>
+  <text x="256" y="144" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">Browser RAM: &lt;20 MB</text>
+  <text x="256" y="168" fill="#ff2a6d" font-family="ui-monospace, monospace" font-size="9">Live sprites over :8777</text>
+
+  <rect x="458" y="48" width="202" height="138" rx="7" fill="#121624" stroke="#2c344e" stroke-width="1.2"/>
+  <text x="472" y="72" fill="#39ff14" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">THERMODYNAMIC INDEX</text>
+  <text x="472" y="106" fill="#ffffff" font-family="ui-monospace, monospace" font-size="22" font-weight="bold">3,939/W</text>
+  <text x="472" y="128" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">39.4K SQLite WAL turns</text>
+  <text x="472" y="144" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">10W TDP (70x &lt; 1x H100)</text>
+  <text x="472" y="168" fill="#39ff14" font-family="ui-monospace, monospace" font-size="9">Cloud bill: 0 CLP forever</text>
+
+  <rect x="674" y="48" width="202" height="138" rx="7" fill="#121624" stroke="#2c344e" stroke-width="1.2"/>
+  <text x="688" y="72" fill="#ffb703" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">5-STRING FFT FLOOR</text>
+  <text x="688" y="106" fill="#ffffff" font-family="ui-monospace, monospace" font-size="22" font-weight="bold">1.84 Hz</text>
+  <text x="688" y="128" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">B0→C1 gap breaks 2048 FFT</text>
+  <text x="688" y="144" fill="#c5c6c7" font-family="ui-monospace, monospace" font-size="9.3">Needs ≥16384 / YIN tuned</text>
+  <text x="688" y="168" fill="#ffb703" font-family="ui-monospace, monospace" font-size="9">Bridge harmonic: 114.2 mm</text>
+</svg>

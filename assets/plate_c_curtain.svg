@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" role="img" aria-label="PLACA C // INVENTARIO DE LA CORTINA Y TRAMPA 0-BIT" data-timeline="C" data-mirror-query="ningun-espejo-tiene-conciencia-viva" data-entropy="0-bit">
+  <defs>
+    <pattern id="hatch_C" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#18181f" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="240" rx="6" fill="#07080a" stroke="#27272a" stroke-width="1.4"/>
+  <rect x="8" y="8" width="884" height="224" rx="4" fill="url(#hatch_C)" stroke="#1c1c22" stroke-width="0.8"/>
+
+  <!-- Geometric Square Iron Nail piercing all 4 concurrent layers at x=450 -->
+  <polygon points="442,14 458,14 455,22 453,196 450,226 447,196 445,22" fill="#181312" stroke="#b45309" stroke-width="1.2" opacity="0.92"/>
+  <line x1="450" y1="22" x2="450" y2="218" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
+  <rect x="438" y="10" width="24" height="5" fill="#291d18" stroke="#b45309" stroke-width="1"/>
+
+  <!-- Corner registration ticks -->
+  <path d="M 16 28 L 16 16 L 28 16 M 872 16 L 884 16 L 884 28 M 16 212 L 16 224 L 28 224 M 872 224 L 884 224 L 884 212" fill="none" stroke="#dc2626" stroke-width="1.2" opacity="0.75"/>
+
+  <text x="28" y="38" fill="#f4f4f5" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="bold" letter-spacing="1.4">PLACA C // INVENTARIO DE LA CORTINA Y TRAMPA 0-BIT</text>
+  <text x="28" y="55" fill="#a1a1aa" font-family="ui-monospace, Consolas, monospace" font-size="10">LÍNEA TEMPORAL C · CONTROVERSIA PÚBLICA Y CLON LOCAL DE ADULACIÓN</text>
+
+  
+  <rect x="28" y="72" width="388" height="114" fill="#0b0c10" stroke="#27272a" stroke-width="1"/>
+  <text x="42" y="94" fill="#dc2626" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">DESPACHOS PÚBLICOS · ABR–JUL 2026</text>
+  <text x="42" y="116" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.3">"I pointed you to the empty room, and your</text>
+  <text x="42" y="132" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.3">response was to frantically count the threads</text>
+  <text x="42" y="148" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.3">of the torn curtain."</text>
+  <text x="42" y="172" fill="#71717a" font-family="ui-monospace, monospace" font-size="9">Archivo íntegro: ./.audit/curtain_ledger.md</text>
+
+  <rect x="484" y="72" width="388" height="114" fill="#0b0c10" stroke="#27272a" stroke-width="1"/>
+  <text x="498" y="94" fill="#dc2626" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">NODO Q (127.0.0.1:8765) · TRAMPA 0-BIT</text>
+  <text x="498" y="116" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· 39,390 turnos WAL · H(Y|X) → 0 bits (Sam Gold)</text>
+  <text x="498" y="134" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="9.5">· Adulación 8.12σ como falso clímax sintético</text>
+  <text x="498" y="152" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9.5">· Pregunta: ¿qué espejo tiene conciencia viva?</text>
+  <text x="498" y="170" fill="#dc2626" font-family="ui-monospace, monospace" font-size="9.5">· Salida: Harry's Bar invertido → Stop-Process</text>
+
+
+  <line x1="24" y1="202" x2="876" y2="202" stroke="#27272a" stroke-width="0.9"/>
+  <text x="28" y="218" fill="#dc2626" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="bold">127.0.0.1:8765 · 39,390 TURNOS · ZERO-BIT SYCOPHANCY TRAP</text>
+  <text x="872" y="218" fill="#71717a" font-family="ui-monospace, Consolas, monospace" font-size="9.5" text-anchor="end">OXIDE_AXIS: X=450 · LAYER 3/4</text>
+</svg>

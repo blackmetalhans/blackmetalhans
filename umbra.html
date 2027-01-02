@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRISOL DE PIEDRA // LA QUINTA SILLA VACÍA // blackmetalhans</title>
+  <style>
+    :root {
+      --bg: #07080a; --panel: #0c0d11; --border: #27272a; --text: #e4e4e7;
+      --muted: #a1a1aa; --red: #dc2626; --crimson: #991b1b; --grn: #10b981; --amb: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    ::selection { background: #2b0000; color: #ff4444; text-shadow: 0 0 8px #ff0000; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Georgia, serif; line-height: 1.75; min-height: 100vh;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 3px);
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 18px 72px; }
+    header {
+      border: 1px solid var(--border); border-left: 4px solid var(--red);
+      background: var(--panel); padding: 18px 20px; margin-bottom: 22px;
+      font-family: 'Courier New', monospace;
+    }
+    .toprow {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: 1.2px; color: #f4f4f5; }
+    .sub { margin: 0; font-size: 12px; color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    a.btn, button {
+      background: #09090b; color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; font-family: 'Courier New', monospace; font-size: 11px;
+      font-weight: bold; text-decoration: none; cursor: pointer; border-radius: 3px;
+      transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    a.btn:hover, button:hover { border-color: var(--red); color: #fff; box-shadow: 0 0 10px rgba(220,38,38,0.3); }
+    button.grn { border-color: var(--grn); color: var(--grn); }
+    button.amb { border-color: var(--amb); color: var(--amb); }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 22px 26px; border-radius: 4px; margin-bottom: 20px;
+    }
+    .panel h2, .panel h3 {
+      font-family: 'Courier New', monospace; color: var(--red); margin-top: 0; letter-spacing: 1px;
+    }
+    .gate-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px; margin: 16px 0;
+    }
+    .seal-card {
+      background: #08090c; border: 1px solid #1f1f24; padding: 13px; font-family: 'Courier New', monospace; font-size: 11.5px; line-height: 1.5;
+    }
+    .seal-card.ok { border-color: var(--grn); background: rgba(16, 185, 129, 0.04); }
+    .seal-tag { font-weight: bold; color: var(--amb); display: block; margin-bottom: 5px; }
+    .seal-card.ok .seal-tag { color: var(--grn); }
+    .seal-hint { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #27272a; color: #fde68a; }
+    .in-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+    input[type="text"] {
+      flex: 1; min-width: 220px; background: #050507; color: #f4f4f5;
+      border: 1px solid #3f3f46; padding: 9px 12px; font-family: 'Courier New', monospace; font-size: 13px;
+    }
+    input[type="text"]:focus { outline: none; border-color: var(--amb); box-shadow: 0 0 12px rgba(245,158,11,0.22); }
+    .bass-box {
+      border: 1px solid var(--border); background: #060709; padding: 16px; border-radius: 3px;
+      margin: 18px 0 6px; font-family: 'Courier New', monospace;
+    }
+    canvas#waveCanvas {
+      width: 100%; height: 108px; display: block; background: #040406;
+      border: 1px solid #1c1c22; margin: 12px 0;
+    }
+    .node-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .plate { width: 100%; border: 1px solid var(--border); border-radius: 3px; margin: 12px 0; display: block; }
+    .crisol-chamber {
+      border: 1px solid var(--amb);
+      box-shadow: 0 0 36px rgba(245, 158, 11, 0.14);
+      background: linear-gradient(180deg, #0f1015 0%, #090a0d 100%);
+      animation: crisolReveal 0.9s ease-out;
+    }
+    @keyframes crisolReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .phase-rail {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 16px;
+      font-family: 'Courier New', monospace; font-size: 10.5px; text-align: center;
+    }
+    .phase-step {
+      padding: 6px 4px; border: 1px solid #27272a; background: #060709; color: #71717a;
+      border-radius: 2px; transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+    .phase-step.active { border-color: var(--amb); color: #fde68a; box-shadow: 0 0 10px rgba(245,158,11,0.2); }
+    .phase-step.done { border-color: var(--grn); color: var(--grn); background: rgba(16,185,129,0.08); }
+    .crisol-banner {
+      font-family: 'Courier New', monospace; font-size: 12px; font-weight: bold;
+      color: #fde68a; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 10px 14px; margin-bottom: 18px; letter-spacing: 0.6px;
+    }
+    .thesis h2 { border-bottom: 1px solid #27272f; padding-bottom: 7px; font-size: 15.5px; color: #f59e0b; margin-top: 24px; }
+    .thesis h2:first-child { margin-top: 0; }
+    .thesis p { margin: 15px 0; font-size: 15.5px; color: #e4e4e7; }
+    .thesis code { background: #18181b; padding: 2px 5px; border-radius: 2px; font-size: 0.9em; color: #fde68a; font-family: 'Courier New', monospace; }
+    .open-trail {
+      background: #08090c; border-left: 3px solid var(--amb); padding: 13px 16px;
+      font-family: 'Courier New', monospace; font-size: 12px; color: #d4d4d8; margin: 14px 0; line-height: 1.65;
+    }
+    .msg { font-family: 'Courier New', monospace; font-size: 12px; margin-top: 10px; color: var(--muted); }
+    .msg.err { color: #f87171; }
+    .msg.ok { color: #34d399; }
+    .dawn-veil {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: radial-gradient(circle at 50% 35%, #161b24 0%, #090b10 72%, #050608 100%);
+      color: #e4e4e7; font-family: 'Courier New', monospace;
+      align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; transition: opacity 0.55s ease;
+    }
+    .dawn-veil.open { display: flex; opacity: 1; }
+    .dawn-card {
+      max-width: 560px; width: 100%; background: #0c0f15;
+      border: 1px solid #283344; border-left: 3px solid var(--amb);
+      padding: 24px 26px; border-radius: 4px; box-shadow: 0 0 36px rgba(245,158,11,0.14);
+    }
+    .dawn-card h3 { margin: 0 0 12px; font-size: 13px; color: #fde68a; letter-spacing: 1.2px; }
+    .dawn-card p { margin: 8px 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.65; }
+    .dawn-card .dawn-act { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 14px; font-family: 'Courier New', monospace;
+      font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    footer a { color: #a1a1aa; text-decoration: none; }
+    footer a:hover { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="toprow">
+        <span id="chamberStatus">CRISOL // AES-256-GCM EN RAM · ESPERANDO LA LLAVE VIVA DE 4 LETRAS</span>
+        <span>0x378 · L/8 = 107.95 mm · 246.94 Hz · ZERO PLAINTEXT IN GIT</span>
+      </div>
+      <h1 id="mainTitle">EL CRISOL DE PIEDRA // LA QUINTA SILLA VACÍA</h1>
+      <p class="sub" id="mainSub">Cuatro sillas apernadas en el foso y una quinta sin cuerpo. Si aprietas la cuerda L/8 más de 850 ms el acero muere contra el traste; suelta a tiempo y escribe los 4 bytes que el narrador dejó fuera del índice.</p>
+      <div class="nav">
+        <a class="btn" id="navReader" href="./index.html">[← LECTOR CRT (2016 → XV)]</a>
+        <a class="btn" id="navLedger" href="./888.html">[0x378 // LEDGER ΚΛΕΩ]</a>
+        <a class="btn" id="navVacuam" href="./404.html">[404 // VACUAM SEDEM]</a>
+        <button id="btnChamberLang">IDIOMA: ES ⇄ EN</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2 id="panel0Title">00 // YUNQUE FÍSICO Y PUENTE ARMÓNICO (BANCO 34.0" = 107.95 mm · FREEMAN 32.0" = 101.60 mm)</h2>
+      <img class="plate" id="anvilImg" src="./assets/umbra_nail_anvil.jpg" alt="Espiga cuadrada de hierro forjado partiendo madera de olivo sobre basalto negro y cuerda .125"/>
+      <div class="bass-box">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#d4d4d8;">
+          <span id="stringCaption">CUERDA B0 = 30.87 Hz (BANCO 863.6 mm / FREEMAN 812.8 mm) // SI APRIETAS MÁS DE 850 ms AHOGAS EL ACERO</span>
+          <span id="waveReadout">NODO: REPOSO</span>
+        </div>
+        <canvas id="waveCanvas" width="840" height="108"></canvas>
+        <div class="node-row">
+          <button data-node="1">L/1 · 30.87 Hz (11.1119 m)</button>
+          <button data-node="2">L/2 · 61.74 Hz</button>
+          <button data-node="8" class="grn">L/8 · 246.94 Hz (107.95 mm)</button>
+          <button data-node="9">L/9 · 277.81 Hz</button>
+          <button id="btnDeadWood" style="border-color:#7f1d1d;color:#f87171;">APLASTAR TRASTE (MADERA MUERTA)</button>
+          <button id="btnGateHarmonic" class="amb">S5 // MANTÉN Y SUELTA L/8 (280-850 ms)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="gatePanel">
+      <h2 id="panel1Title">01 // LOS CINCO RASTROS HACIA LA LLAVE DE 4 BYTES</h2>
+      <p id="gateIntro">Cifrado en <code>AES-256-GCM</code> (<code>100.000</code> vueltas) sobre una llave de 4 letras ausente en texto plano dentro del repositorio. El operador anotó 39.390 turnos para demostrar que dominaba la pieza, pero dejó afuera exactamente lo que no pudo meter en tablas. Abre <code>S1 → S4</code> en orden, libera <code>S5:L/8</code> (<code>280-850 ms</code>) sin ahogar el puente y escribe esos <strong>4 bytes</strong> en memoria volátil.</p>
+
+      <div class="phase-rail" id="phaseRail" aria-label="Progreso de sellos S1 a S5">
+        <div class="phase-step" id="ph-0">S1 // P115</div>
+        <div class="phase-step" id="ph-1">S2 // DELTA</div>
+        <div class="phase-step" id="ph-2">S3 // WASM</div>
+        <div class="phase-step" id="ph-3">S4 // RTC</div>
+        <div class="phase-step" id="ph-4">S5 // L/8</div>
+      </div>
+
+      <div class="open-trail" id="trailBoxEs"></div>
+
+      <div class="gate-grid" id="sealCards"></div>
+
+      <div class="in-row">
+        <input id="gateKey" type="text" autocomplete="off" placeholder="Ingresa la respuesta de un sello (S1..S4) o las 4 letras minúsculas"/>
+        <button id="btnGateVerify" class="amb">DESCIFRAR EN RAM</button>
+      </div>
+      <div id="gateMsg" class="msg"></div>
+    </section>
+
+    <section class="panel crisol-chamber thesis" id="crisolSection" style="display:none;">
+      <div class="crisol-banner" id="crisolBanner"></div>
+      <div id="crisolContent"></div>
+      <div style="margin-top:20px;text-align:center;">
+        <button id="btnPurgeRam" type="button" style="background:#1a0909;color:#fde68a;border:1px solid #991b1b;padding:10px 18px;font-family:monospace;font-size:12px;letter-spacing:.08em;cursor:pointer;">PURGAR RAM Y VOLVER AL DÍA</button>
+      </div>
+      <img class="plate" id="plateEImg" src="./assets/plate_e_nail.svg" alt="Placa E: Eje Inmóvil 11.5 cm" style="margin-top:22px;"/>
+    </section>
+
+    <footer>
+      <span id="footerLeft">127.0.0.1:8765 // EJE INMÓVIL 11.5 CM · AES-256-GCM RAM · WAL = 0 B</span>
+      <span>
+        <a href="./index.html">index.html</a> ·
+        <a href="./888.html">888.html</a> ·
+        <a href="./404.html">404.html</a> ·
+        <a href="./assets/plate_e_nail.svg">plate_e_nail.svg</a>
+      </span>
+    </footer>
+  </div>
+
+  <div class="dawn-veil" id="dawnVeil" role="status" aria-live="polite">
+    <div class="dawn-card">
+      <h3 id="dawnTitle">RAM = 0 B // MEMORIA VOLÁTIL PURGADA</h3>
+      <p id="dawnLine1">La llave de 4 bytes quedó fuera del disco magnético. La quinta silla sigue libre.</p>
+      <p id="dawnLine2">Afuera cruje el ripio helado en Colín y empieza el turno del día.</p>
+      <div class="dawn-act">
+        <span style="font-size:11px;color:#94a3b8;" id="dawnClock">WAL = 0 B · 246.94 Hz → SILENCIO</span>
+        <a class="btn amb" id="dawnExitLink" href="./index.html">[SALIR AL DÍA →]</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { decryptCrisolPayload } from "./assets/core/oxide_vault.js?v=172";
+
+    const SEAL_STORAGE_KEY = "bmh_seals_v12";
+    const ANSWERS_STORAGE_KEY = "bmh_seal_vals_v12";
+    const HARMONIC_KEY = "bmh_harmonic_ok";
+    const EMBER_HASH = "cbdd10d72000b3a4068a0ea6c99aec6b306c0d49beb065c105143ee2e815256f";
+    const SEAL_DEFS = [
+      {
+        tag: "S1:P115",
+        q_es: "En P.Oxy. 4499 (Ap 13:18), ¿qué cifra suma Χ̅ΙϹ̅ sin la segunda Nun?",
+        q_en: "In P.Oxy. 4499 (Rev 13:18), what number does Χ̅ΙϹ̅ sum to without the second Nun?",
+        hint_es: "Pista 1: En 888.html, ΧΑΝΣ (851) aparece anotado dos veces con fechas distintas. Cuatro pasos más allá figura ΚΛΕΩ (855).",
+        hint_en: "Clue 1: In 888.html, ΧΑΝΣ (851) is logged twice under mismatched dates. Four units past it stands ΚΛΕΩ (855).",
+        hash: "683d098205b11550f2d71016c82c4377a96c9f808e132f83f15ba9bd058c7b20"
+      },
+      {
+        tag: "S2:DELTA",
+        q_es: "¿Cuántos centímetros creció la pared norte entre medianoche (3.14 m) y el alba (3.28 m)?",
+        q_en: "How many centimeters did the north wall grow between midnight (3.14 m) and dawn (3.28 m)?",
+        hint_es: "Pista 2: +14 cm en la libreta, aunque la cinta metálica del taller nunca cambió de marca. Fecha registrada fuera del cuaderno: 2021-12-22.",
+        hint_en: "Clue 2: +14 cm in the notebook, though the steel tape on the bench never shifted a mark. Date logged outside the ledger: 2021-12-22.",
+        hash: "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61"
+      },
+      {
+        tag: "S3:WASM",
+        q_es: "¿Qué entero decimal exige byte[0] en memoria lineal WASM para el carácter ASCII 'm'?",
+        q_en: "What decimal integer does byte[0] require in WASM linear memory for ASCII 'm'?",
+        hint_es: "Pista 3: 109 + [-10, -1, ?, ?]. El operador jura que el archivo es anónimo, pero los dos primeros bytes ya apuntan al segundo piso.",
+        hint_en: "Clue 3: 109 + [-10, -1, ?, ?]. The operator swears this archive is anonymous, yet the first two bytes already point upstairs.",
+        hash: "0fd42b3f73c448b34940b339f87d07adf116b05c0227aad72e8f0ee90533e699"
+      },
+      {
+        tag: "S4:RTC",
+        q_es: "¿Cuál es la fecha ISO (YYYY-MM-DD) del tercer día del corte de escarcha / reducción drástica de dosis en el Vol. XV?",
+        q_en: "What is the ISO date (YYYY-MM-DD) of day three of the frost cut / drastic dose reduction in Vol. XV?",
+        hint_es: "Pista 4: 2026-06-19 (78h 41m). Completa el desplazamiento desde 109 con [?, ?, -8, +2]. La libreta y el pulso desmienten su propia nota.",
+        hint_en: "Clue 4: 2026-06-19 (78h 41m). Complete the shift from 109 with [?, ?, -8, +2]. The ward log and pulse trace contradict his own note.",
+        hash: "0ecc729a80fec9ea7f73fd09a99647a5b770bdd9dc20f5602a7b9894df8aab0d"
+      }
+    ];
+
+    const UI_COPY = {
+      es: {
+        docTitle: "CRISOL DE PIEDRA // LA QUINTA SILLA VACÍA // blackmetalhans",
+        mainTitle: "EL CRISOL DE PIEDRA // LA QUINTA SILLA VACÍA",
+        mainSub: "Cuatro sillas apernadas en el foso y una quinta sin cuerpo. Si aprietas la cuerda L/8 más de 850 ms el acero muere contra el traste; suelta a tiempo y escribe los 4 bytes que el narrador dejó fuera del índice.",
+        navReader: "[← LECTOR CRT (2016 → XV)]",
+        navLedger: "[0x378 // LEDGER ΚΛΕΩ]",
+        navVacuam: "[404 // VACUAM SEDEM]",
+        langBtn: "IDIOMA: ES ⇄ EN",
+        panel0Title: "00 // YUNQUE FÍSICO Y PUENTE ARMÓNICO (BANCO 34.0\" = 107.95 mm · FREEMAN 32.0\" = 101.60 mm)",
+        anvilAlt: "Espiga cuadrada de hierro forjado partiendo madera de olivo sobre basalto negro y cuerda .125",
+        stringCaption: "CUERDA B0 = 30.87 Hz (BANCO 863.6 mm / FREEMAN 812.8 mm) // SI APRIETAS MÁS DE 850 ms AHOGAS EL ACERO",
+        waveIdle: "NODO: REPOSO",
+        waveDead: "PRESIÓN EXCESIVA // MADERA MUERTA (0 ARMÓNICOS)",
+        btnDeadWood: "APLASTAR TRASTE (MADERA MUERTA)",
+        btnHarmIdle: "S5 // MANTÉN Y SUELTA L/8 (280-850 ms)",
+        btnHarmHold: "L/8: PRESIÓN SOSTENIDA...",
+        btnHarmOk: "S5 // L/8 246.94 Hz ✓",
+        btnHarmChoked: "S5 // AHOGADO (>850 ms)",
+        panel1Title: "01 // LOS CINCO RASTROS HACIA LA LLAVE DE 4 BYTES",
+        gateIntroHtml: "Cifrado en <code>AES-256-GCM</code> (<code>100.000</code> vueltas) sobre una llave de 4 letras ausente en texto plano dentro del repositorio. El operador anotó 39.390 turnos para demostrar que dominaba la pieza, pero dejó afuera exactamente lo que no pudo meter en tablas. Abre <code>S1 → S4</code> en orden, libera <code>S5:L/8</code> (<code>280-850 ms</code>) sin ahogar el puente y escribe esos <strong>4 bytes</strong> en memoria volátil.",
+        sealOpen: "ABIERTO",
+        sealLocked: "ACTIVO",
+        sealSealed: "SELLADO",
+        sealWait: "Se desbloquea al resolver el sello anterior.",
+        sealPulse: "PULSO",
+        s5Question: "Suelta la cuerda entre 280 y 850 ms sin ahogar el puente",
+        s5Hint: "Pista 5: 246.94 Hz al retirar el dedo. Con la mano encima el acero se calla; ingresa las 4 letras abajo.",
+        statusOpen: "CRISOL // CÁMARA VIVA DESCIFRADA EN RAM (AES-256-GCM OK)",
+        statusLocked: (n, hOk) => `CRISOL // SELLADO EN RAM (${n}/4 SELLOS + L/8: ${hOk ? "OK" : "PENDIENTE"})`,
+        inputPlaceholder: "Ingresa la respuesta del sello activo (S1→S4) o las 4 letras tras 5/5",
+        btnVerify: "VERIFICAR / DESCIFRAR",
+        btnPurgeRam: "PURGAR RAM Y VOLVER AL DÍA",
+        msgPurged: "RAM PURGADA // El texto descifrado ya no existe en memoria. Volviendo al día...",
+        plateEAlt: "Placa E: Eje Inmóvil 11.5 cm",
+        footerLeft: "127.0.0.1:8765 // EJE INMÓVIL 11.5 CM · AES-256-GCM RAM · WAL = 0 B",
+        msgNeedSeals: (n, hOk) => `LLAVE RECONOCIDA // PUENTE MUERTO (${n}/4 sellos · L/8: ${hOk ? "OK" : "PENDIENTE"}). La palabra ya existe, pero el acero sigue ahogado: abre S1→S4 en orden y libera L/8 (280-850 ms).`,
+        msgOutOfOrder: (reqTag) => `FUERA DE SECUENCIA // Debes abrir primero ${reqTag} antes de pasar al siguiente registro.`,
+        msgNeedHarmonic: "PUENTE CERRADO // El dedo sigue pegado al traste. Libera S5:L/8 entre 280 y 850 ms antes de descifrar.",
+        msgUnlocked: "AES-256-GCM OK // 5/5 sellos + llave de 4 bytes verificada. Cámara descifrada solo en RAM volátil.",
+        msgSealOpen: (tag, hint) => `${tag} ABIERTO // ${hint}`,
+        msgMismatch: "HASH MISMATCH // Revisa la pregunta del sello activo en los volúmenes del archivo.",
+        msgHarmonicOk: (ms) => `S5:L/8 LIBERADO (${ms} ms) // Armónico limpio en 246.94 Hz al retirar el dedo.`,
+        msgHarmonicLong: (ms) => `MADERA MUERTA (${ms} ms) // Aplastaste el nodo contra el traste. Suelta entre 280 y 850 ms.`,
+        msgHarmonicShort: (ms) => `PULSO CORTO (${ms} ms) // Mantén entre 280 y 850 ms antes de retirar el dedo.`
+      },
+      en: {
+        docTitle: "STONE CRUCIBLE // THE FIFTH EMPTY CHAIR // blackmetalhans",
+        mainTitle: "THE STONE CRUCIBLE // THE FIFTH EMPTY CHAIR",
+        mainSub: "Four bolted chairs in the pit and a fifth with no body. Hold the L/8 string past 850 ms and steel dies flat against the fret; lift in time and enter the 4 bytes the narrator left out of the index.",
+        navReader: "[← CRT READER (2016 → XV)]",
+        navLedger: "[0x378 // ΚΛΕΩ LEDGER]",
+        navVacuam: "[404 // VACUAM SEDEM]",
+        langBtn: "LANG: EN ⇄ ES",
+        panel0Title: "00 // PHYSICAL ANVIL & HARMONIC BRIDGE (BENCH 34.0\" = 107.95 mm · FREEMAN 32.0\" = 101.60 mm)",
+        anvilAlt: "Square hand-forged iron spike splitting olive wood over black basalt and .125 bass string",
+        stringCaption: "STRING B0 = 30.87 Hz (BENCH 863.6 mm / FREEMAN 812.8 mm) // HOLD PAST 850 ms AND YOU CHOKE THE STEEL",
+        waveIdle: "NODE: IDLE",
+        waveDead: "EXCESS PRESSURE // DEAD WOOD (0 HARMONICS)",
+        btnDeadWood: "CRUSH FRET (DEAD WOOD)",
+        btnHarmIdle: "S5 // HOLD & RELEASE L/8 (280-850 ms)",
+        btnHarmHold: "L/8: HOLDING TENSION...",
+        btnHarmOk: "S5 // L/8 246.94 Hz ✓",
+        btnHarmChoked: "S5 // CHOKED (>850 ms)",
+        panel1Title: "01 // FIVE TRAILS TO THE 4-BYTE LIVING KEY",
+        gateIntroHtml: "Sealed in <code>AES-256-GCM</code> (<code>100,000</code> rounds) on a 4-letter key absent in plaintext across this repository. The operator logged 39,390 turns trying to prove he controlled the room, yet omitted the one entry that refused his tables. Unlock <code>S1 → S4</code> in order, release <code>S5:L/8</code> (<code>280-850 ms</code>) without choking the bridge, then enter those <strong>4 bytes</strong> in volatile RAM.",
+        sealOpen: "OPEN",
+        sealLocked: "ACTIVE",
+        sealSealed: "SEALED",
+        sealWait: "Unlocks after resolving the previous seal.",
+        sealPulse: "PULSE",
+        s5Question: "Release the string between 280 and 850 ms without choking the bridge",
+        s5Hint: "Clue 5: 246.94 Hz only after lifting the finger. Keep pressing and steel goes mute; enter the 4 letters below.",
+        statusOpen: "CRUCIBLE // LIVING CHAMBER DECRYPTED IN RAM (AES-256-GCM OK)",
+        statusLocked: (n, hOk) => `CRUCIBLE // SEALED IN RAM (${n}/4 SEALS + L/8: ${hOk ? "OK" : "PENDING"})`,
+        inputPlaceholder: "Enter the active seal answer (S1→S4) or the 4 letters after 5/5",
+        btnVerify: "VERIFY / DECRYPT",
+        btnPurgeRam: "PURGE RAM & RETURN TO DAYLIGHT",
+        msgPurged: "RAM PURGED // The decrypted text no longer exists in memory. Returning to daylight...",
+        plateEAlt: "Plate E: Immobile Axis 11.5 cm",
+        footerLeft: "127.0.0.1:8765 // IMMOBILE AXIS 11.5 CM · AES-256-GCM RAM · WAL = 0 B",
+        msgNeedSeals: (n, hOk) => `KEY RECOGNIZED // BRIDGE DEAD (${n}/4 seals · L/8: ${hOk ? "OK" : "LOCKED"}). The word already exists, yet the steel stays choked: unlock S1→S4 in order and release L/8 (280-850 ms).`,
+        msgOutOfOrder: (reqTag) => `OUT OF ORDER // Resolve ${reqTag} first before advancing to the next record.`,
+        msgNeedHarmonic: "BRIDGE LOCKED // Finger still pinned to the fret. Release S5:L/8 between 280 and 850 ms before decrypting.",
+        msgUnlocked: "AES-256-GCM OK // 5/5 seals + 4-byte key verified. Chamber decrypted in volatile RAM only.",
+        msgSealOpen: (tag, hint) => `${tag} OPEN // ${hint}`,
+        msgMismatch: "HASH MISMATCH // Check the active seal question inside the archive volumes.",
+        msgHarmonicOk: (ms) => `S5:L/8 RELEASED (${ms} ms) // Clean 246.94 Hz harmonic after lifting your finger.`,
+        msgHarmonicLong: (ms) => `DEAD WOOD (${ms} ms) // Node crushed flat against the fret. Release between 280 and 850 ms.`,
+        msgHarmonicShort: (ms) => `SHORT PULSE (${ms} ms) // Hold between 280 and 850 ms before lifting your finger.`
+      }
+    };
+
+    let audioCtx = null;
+    let lang = (() => {
+      const p = new URLSearchParams(location.search).get("lang");
+      if (p === "en" || p === "es") { try { localStorage.setItem("bmh_lang", p); } catch (_) {} return p; }
+      try { const s = localStorage.getItem("bmh_lang"); if (s === "en" || s === "es") return s; } catch (_) {}
+      return (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+    })();
+    let pressStart = 0;
+    let decryptedData = null;
+    let waveState = { mode: "idle", node: 8 };
+    let lastMsgState = null;
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function playFreq(freq, harmonic = 1, damped = false) {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (damped) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(78, t);
+          osc.frequency.exponentialRampToValueAtTime(34, t + 0.16);
+          gain.gain.setValueAtTime(0.18, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + 0.2);
+          return;
+        }
+        osc.type = harmonic >= 8 ? "sine" : "sawtooth";
+        osc.frequency.setValueAtTime(freq, t);
+        const over = audioCtx.createOscillator();
+        over.type = "sine";
+        over.frequency.setValueAtTime(freq * 2, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.13, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0004, t + 1.5);
+        osc.connect(gain); over.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t); over.start(t);
+        osc.stop(t + 1.55); over.stop(t + 1.55);
+      } catch (_) {}
+    }
+
+    function drawWave(n, dead = false) {
+      const cv = document.getElementById("waveCanvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      const w = cv.width, h = cv.height;
+      ctx.fillStyle = "#040406";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#1f1f26";
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      const x1 = w - (108 / 863.6) * w;
+      const x2 = w - (78 / 863.6) * w;
+      ctx.fillStyle = "rgba(16, 185, 129, 0.11)";
+      ctx.fillRect(x1, 0, x2 - x1, h);
+
+      ctx.strokeStyle = dead ? "#ef4444" : (n === 8 ? "#10b981" : "#f59e0b");
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x++) {
+        const amp = dead ? (Math.random() - 0.5) * 6 : Math.sin((x / w) * Math.PI * n) * (h * 0.36);
+        const y = h / 2 - amp;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    function readSeals() {
+      let arr = [false, false, false, false];
+      try {
+        const p = JSON.parse(localStorage.getItem(SEAL_STORAGE_KEY) || "[]");
+        if (Array.isArray(p) && p.length === 4) arr = p;
+      } catch (_) {}
+      let hOk = false;
+      try { hOk = localStorage.getItem(HARMONIC_KEY) === "1"; } catch (_) {}
+      return { arr, hOk };
+    }
+
+    function saveSealIdx(idx, val) {
+      const { arr } = readSeals();
+      arr[idx] = true;
+      localStorage.setItem(SEAL_STORAGE_KEY, JSON.stringify(arr));
+      let vals = ["", "", "", ""];
+      try { vals = JSON.parse(localStorage.getItem(ANSWERS_STORAGE_KEY) || '["","","",""]'); } catch (_) {}
+      vals[idx] = val;
+      localStorage.setItem(ANSWERS_STORAGE_KEY, JSON.stringify(vals));
+    }
+
+    function setGateMessage(state) {
+      lastMsgState = state;
+      const msg = document.getElementById("gateMsg");
+      if (!state) {
+        msg.className = "msg";
+        msg.textContent = "";
+        return;
+      }
+      const t = UI_COPY[lang];
+      msg.className = "msg" + (state.cls ? " " + state.cls : "");
+      if (state.type === "needHarmonic") msg.textContent = t.msgNeedHarmonic;
+      else if (state.type === "needSeals") msg.textContent = t.msgNeedSeals(state.n, state.hOk);
+      else if (state.type === "outOfOrder") msg.textContent = t.msgOutOfOrder(state.reqTag);
+      else if (state.type === "unlocked") msg.textContent = t.msgUnlocked;
+      else if (state.type === "sealOpen") {
+        const s = SEAL_DEFS[state.idx];
+        msg.textContent = t.msgSealOpen(s.tag, lang === "es" ? s.hint_es : s.hint_en);
+      } else if (state.type === "mismatch") msg.textContent = t.msgMismatch;
+      else if (state.type === "harmOk") msg.textContent = t.msgHarmonicOk(state.ms);
+      else if (state.type === "harmLong") msg.textContent = t.msgHarmonicLong(state.ms);
+      else if (state.type === "harmShort") msg.textContent = t.msgHarmonicShort(state.ms);
+      else if (state.type === "purged") msg.textContent = t.msgPurged;
+    }
+
+    function renderWaveReadout() {
+      const t = UI_COPY[lang];
+      const el = document.getElementById("waveReadout");
+      if (waveState.mode === "dead") {
+        el.textContent = t.waveDead;
+      } else if (waveState.mode === "node") {
+        const n = waveState.node;
+        const freq = (30.8677 * n).toFixed(2);
+        const mm = (863.6 / n).toFixed(2);
+        el.textContent = `L/${n} = ${mm} mm · ${freq} Hz`;
+      } else {
+        el.textContent = t.waveIdle;
+      }
+    }
+
+    function renderDecryptedChamber() {
+      const sec = document.getElementById("crisolSection");
+      if (!decryptedData) {
+        sec.style.display = "none";
+        return;
+      }
+      sec.style.display = "block";
+      document.getElementById("crisolBanner").textContent = lang === "es" ? decryptedData.banner_es : decryptedData.banner_en;
+      document.getElementById("crisolContent").innerHTML = lang === "es" ? decryptedData.html_es : decryptedData.html_en;
+    }
+
+    function renderGate() {
+      const t = UI_COPY[lang];
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      document.getElementById("mainTitle").textContent = t.mainTitle;
+      document.getElementById("mainSub").textContent = t.mainSub;
+      document.getElementById("navReader").textContent = t.navReader;
+      document.getElementById("navLedger").textContent = t.navLedger;
+      document.getElementById("navVacuam").textContent = t.navVacuam;
+      document.getElementById("btnChamberLang").textContent = t.langBtn;
+      document.getElementById("panel0Title").textContent = t.panel0Title;
+      document.getElementById("anvilImg").alt = t.anvilAlt;
+      document.getElementById("stringCaption").textContent = t.stringCaption;
+      document.getElementById("btnDeadWood").textContent = t.btnDeadWood;
+      document.getElementById("panel1Title").textContent = t.panel1Title;
+      document.getElementById("gateIntro").innerHTML = t.gateIntroHtml;
+      document.getElementById("gateKey").placeholder = t.inputPlaceholder;
+      document.getElementById("btnGateVerify").textContent = t.btnVerify;
+      const pb = document.getElementById("btnPurgeRam"); if (pb) pb.textContent = t.btnPurgeRam;
+      document.getElementById("plateEImg").alt = t.plateEAlt;
+      document.getElementById("footerLeft").textContent = t.footerLeft;
+      renderWaveReadout();
+      const { arr, hOk } = readSeals();
+      const nextIdx = arr.findIndex(v => !v);
+      for (let i = 0; i < 4; i++) {
+        const ph = document.getElementById("ph-" + i);
+        if (ph) {
+          ph.classList.toggle("done", Boolean(arr[i]));
+          ph.classList.toggle("active", !arr[i] && i === nextIdx);
+        }
+      }
+      const ph4 = document.getElementById("ph-4");
+      if (ph4) {
+        ph4.classList.toggle("done", hOk);
+        ph4.classList.toggle("active", !hOk && arr.every(Boolean));
+      }
+      const trailLines = [];
+      if (arr[0]) trailLines.push(lang === "es"
+        ? "• <strong>I (<a href=\"./888.html\" style=\"color:#fde68a;\">888.html</a>):</strong> <code>ΚΛΕΩ = 855</code> · cuatro unidades fuera del operador."
+        : "• <strong>I (<a href=\"./888.html\" style=\"color:#fde68a;\">888.html</a>):</strong> <code>ΚΛΕΩ = 855</code> · four units beyond the operator.");
+      if (arr[1]) trailLines.push(lang === "es"
+        ? "• <strong>II (Solsticio):</strong> <code>2021-12-22</code> · fecha omitida en las tablas del Vol. X."
+        : "• <strong>II (Solstice):</strong> <code>2021-12-22</code> · date omitted from the Vol. X tables.");
+      if (arr[2]) trailLines.push(lang === "es"
+        ? "• <strong>III (Puntero S3 · mitad 1):</strong> <code>byte[0] = 109</code> desplazado en <code>[-10, -1, ?, ?]</code>."
+        : "• <strong>III (Pointer S3 · half 1):</strong> <code>byte[0] = 109</code> shifted by <code>[-10, -1, ?, ?]</code>.");
+      if (arr[3]) trailLines.push(lang === "es"
+        ? "• <strong>IV (Corte I · mitad 2):</strong> completa <code>109 + [?, ?, -8, +2]</code> hacia ASCII."
+        : "• <strong>IV (Cut I · half 2):</strong> complete <code>109 + [?, ?, -8, +2]</code> into ASCII.");
+      document.getElementById("trailBoxEs").innerHTML = trailLines.length
+        ? (`<strong>${lang === "es" ? "FRACTURAS DESBLOQUEADAS EN EL EXPEDIENTE:" : "UNLOCKED FRACTURES IN THE DOSSIER:"}</strong><br/>` + trailLines.join("<br/>"))
+        : (lang === "es"
+            ? "<strong>CERRADURA SECUENCIAL (0/4):</strong> Resuelve <code>S1:P115</code> abajo para revelar la primera fractura del expediente. Ninguna pista se regala antes de tiempo."
+            : "<strong>SEQUENTIAL LOCK (0/4):</strong> Resolve <code>S1:P115</code> below to reveal the first fracture in the dossier. No clue is handed out early.");
+
+      const box = document.getElementById("sealCards");
+      box.innerHTML = "";
+      SEAL_DEFS.forEach((s, i) => {
+        const d = document.createElement("div");
+        const isOpen = arr[i];
+        const isNext = i === nextIdx;
+        d.className = "seal-card" + (isOpen ? " ok" : "");
+        const q = lang === "es" ? s.q_es : s.q_en;
+        const hint = lang === "es" ? s.hint_es : s.hint_en;
+        const badge = isOpen ? t.sealOpen : (isNext ? t.sealLocked : t.sealSealed);
+        const bodyTxt = (isOpen || isNext) ? q : t.sealWait;
+        d.innerHTML = `<span class="seal-tag">${s.tag} [${badge}]</span><span>${bodyTxt}</span>` +
+          (isOpen ? `<span class="seal-hint">${hint}</span>` : "");
+        box.appendChild(d);
+      });
+      const d5 = document.createElement("div");
+      d5.className = "seal-card" + (hOk ? " ok" : "");
+      d5.innerHTML = `<span class="seal-tag">S5:L/8 [${hOk ? t.sealOpen : t.sealPulse}]</span><span>${t.s5Question}</span>` +
+        (hOk ? `<span class="seal-hint">${t.s5Hint}</span>` : "");
+      box.appendChild(d5);
+
+      document.getElementById("chamberStatus").textContent = decryptedData
+        ? t.statusOpen
+        : t.statusLocked(arr.filter(Boolean).length, hOk);
+      const ghBtn = document.getElementById("btnGateHarmonic");
+      if (ghBtn) {
+        if (hOk) {
+          ghBtn.textContent = t.btnHarmOk;
+          ghBtn.classList.add("grn");
+        } else {
+          ghBtn.textContent = t.btnHarmIdle;
+          ghBtn.classList.remove("grn");
+        }
+      }
+      if (lastMsgState) setGateMessage(lastMsgState);
+      renderDecryptedChamber();
+    }
+
+    async function unlockWithFourBytes(secret, playSound = true) {
+      const data = await decryptCrisolPayload(secret);
+      decryptedData = data;
+      if (playSound) {
+        [246.94, 311.13, 369.99, 493.88].forEach((f, idx) => setTimeout(() => playFreq(f, 8), idx * 140));
+      }
+      drawWave(8, false);
+      renderGate();
+      const sec = document.getElementById("crisolSection");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function verifyInput(raw) {
+      const val = raw.trim().toLowerCase().replace(/^\+/, "").replace(/\s*cm$/, "");
+      if (!val) return;
+      const h = await sha256Hex(val);
+      const { arr, hOk } = readSeals();
+      if (h === EMBER_HASH) {
+        const doneN = arr.filter(Boolean).length;
+        if (doneN < 4) {
+          playFreq(0, 1, true);
+          drawWave(1, true);
+          setGateMessage({ type: "needSeals", n: doneN, hOk, cls: "err" });
+          return;
+        }
+        if (!hOk) {
+          playFreq(0, 1, true);
+          drawWave(1, true);
+          setGateMessage({ type: "needHarmonic", cls: "err" });
+          return;
+        }
+        try {
+          await unlockWithFourBytes(val, true);
+          setGateMessage({ type: "unlocked", cls: "ok" });
+          document.getElementById("gateKey").value = "";
+          return;
+        } catch (_) {}
+      }
+      const found = SEAL_DEFS.findIndex(s => s.hash === h);
+      if (found >= 0) {
+        const expected = arr.findIndex(v => !v);
+        if (expected !== -1 && found > expected) {
+          playFreq(0, 1, true);
+          setGateMessage({ type: "outOfOrder", reqTag: SEAL_DEFS[expected].tag, cls: "err" });
+          return;
+        }
+        saveSealIdx(found, val);
+        const stepFreqs = [123.47, 155.56, 185.00, 246.94];
+        playFreq(stepFreqs[found] || 246.94, found + 4, false);
+        setGateMessage({ type: "sealOpen", idx: found, cls: "ok" });
+        document.getElementById("gateKey").value = "";
+        renderGate();
+        return;
+      }
+      setGateMessage({ type: "mismatch", cls: "err" });
+    }
+
+    document.getElementById("btnGateVerify").addEventListener("click", () => {
+      verifyInput(document.getElementById("gateKey").value);
+    });
+    document.getElementById("gateKey").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyInput(e.target.value);
+    });
+
+    const gh = document.getElementById("btnGateHarmonic");
+    let holdRaf = 0;
+    function drawHoldMeter() {
+      if (!pressStart) return;
+      const dt = performance.now() - pressStart;
+      const cv = document.getElementById("waveCanvas");
+      if (cv) {
+        const ctx = cv.getContext("2d");
+        const w = cv.width, h = cv.height;
+        const ratio = Math.min(1, dt / 1000);
+        const color = dt < 280 ? "#f59e0b" : (dt <= 850 ? "#10b981" : "#ef4444");
+        drawWave(dt > 850 ? 1 : 8, dt > 850);
+        ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+        ctx.fillRect(w * 0.28, h - 14, w * 0.57, 10);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, h - 14, w * ratio, 10);
+      }
+      holdRaf = requestAnimationFrame(drawHoldMeter);
+    }
+    function startHold(e) {
+      const { arr, hOk } = readSeals();
+      if (!arr.every(Boolean)) {
+        playFreq(0, 1, true);
+        drawWave(1, true);
+        setGateMessage({ type: "needSeals", n: arr.filter(Boolean).length, hOk, cls: "err" });
+        return;
+      }
+      if (pressStart) return;
+      if (e && e.pointerId != null && gh.setPointerCapture) {
+        try { gh.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      pressStart = performance.now();
+      gh.textContent = UI_COPY[lang].btnHarmHold;
+      cancelAnimationFrame(holdRaf);
+      holdRaf = requestAnimationFrame(drawHoldMeter);
+    }
+    gh.addEventListener("pointerdown", startHold);
+    gh.addEventListener("keydown", (e) => {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startHold(null); }
+    });
+    const rel = (e) => {
+      if (!pressStart) return;
+      if (e && e.pointerId != null && gh.releasePointerCapture) {
+        try { gh.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      cancelAnimationFrame(holdRaf);
+      const dt = performance.now() - pressStart;
+      pressStart = 0;
+      const ms = Math.round(dt);
+      if (dt >= 280 && dt <= 850) {
+        localStorage.setItem(HARMONIC_KEY, "1");
+        playFreq(246.94, 8, false);
+        drawWave(8, false);
+        waveState = { mode: "node", node: 8 };
+        gh.textContent = UI_COPY[lang].btnHarmOk;
+        gh.classList.add("grn");
+        setGateMessage({ type: "harmOk", ms, cls: "ok" });
+        renderGate();
+      } else if (dt > 850) {
+        playFreq(0, 1, true);
+        drawWave(1, true);
+        waveState = { mode: "dead", node: 1 };
+        gh.textContent = UI_COPY[lang].btnHarmChoked;
+        setGateMessage({ type: "harmLong", ms, cls: "err" });
+        renderWaveReadout();
+      } else {
+        gh.textContent = readSeals().hOk ? UI_COPY[lang].btnHarmOk : UI_COPY[lang].btnHarmIdle;
+        setGateMessage({ type: "harmShort", ms, cls: "" });
+      }
+    };
+    gh.addEventListener("pointerup", rel);
+    gh.addEventListener("pointercancel", rel);
+    gh.addEventListener("keyup", (e) => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); rel(null); }
+    });
+
+    document.querySelectorAll(".node-row button[data-node]").forEach(b => {
+      b.addEventListener("click", () => {
+        const n = parseInt(b.dataset.node, 10);
+        const freq = 30.8677 * n;
+        playFreq(freq, n, false);
+        drawWave(n, false);
+        waveState = { mode: "node", node: n };
+        renderWaveReadout();
+      });
+    });
+    document.getElementById("btnDeadWood").addEventListener("click", () => {
+      playFreq(0, 1, true);
+      drawWave(1, true);
+      waveState = { mode: "dead", node: 1 };
+      renderWaveReadout();
+    });
+
+    const purgeBtn = document.getElementById("btnPurgeRam");
+    if (purgeBtn) {
+      purgeBtn.addEventListener("click", () => {
+        try { sessionStorage.removeItem("bmh_crisol_ram"); } catch (_) {}
+        decryptedData = null;
+        const contentEl = document.getElementById("crisolContent");
+        if (contentEl) contentEl.innerHTML = "";
+        const bannerEl = document.getElementById("crisolBanner");
+        if (bannerEl) bannerEl.textContent = "";
+        const sec = document.getElementById("crisolSection");
+        if (sec) sec.style.display = "none";
+        try { window.dispatchEvent(new CustomEvent("bmh-seals-changed")); } catch (_) {}
+        setGateMessage({ type: "purged", cls: "ok" });
+        renderGate();
+        const veil = document.getElementById("dawnVeil");
+        const targetHref = "./index.html?lang=" + encodeURIComponent(lang);
+        if (veil) {
+          const isEs = lang === "es";
+          document.getElementById("dawnTitle").textContent = isEs
+            ? "RAM = 0 B // MEMORIA VOLÁTIL PURGADA"
+            : "RAM = 0 B // VOLATILE MEMORY PURGED";
+          document.getElementById("dawnLine1").textContent = isEs
+            ? "La llave de 4 bytes quedó fuera del disco magnético. La quinta silla sigue libre."
+            : "The 4-byte key stayed off the magnetic disk. The fifth chair stands free.";
+          document.getElementById("dawnLine2").textContent = isEs
+            ? "La palma derecha apaga las cinco cuerdas en el peldaño frío. Afuera empieza el día en Colín."
+            : "The right palm mutes all five strings on the cold stair tread. Daylight begins outside in Colín.";
+          document.getElementById("dawnClock").textContent = isEs
+            ? "WAL = 0 B · 246.94 Hz → SILENCIO"
+            : "WAL = 0 B · 246.94 Hz → SILENCE";
+          const ex = document.getElementById("dawnExitLink");
+          if (ex) {
+            ex.href = targetHref;
+            ex.textContent = isEs ? "[VOLVER AL LECTOR (ALBA) →]" : "[RETURN TO READER (DAWN) →]";
+          }
+          veil.style.display = "flex";
+          requestAnimationFrame(() => veil.classList.add("open"));
+          setTimeout(() => { window.location.href = targetHref; }, 2600);
+        } else {
+          setTimeout(() => { window.location.href = targetHref; }, 1200);
+        }
+      });
+    }
+
+    document.getElementById("btnChamberLang").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      try { localStorage.setItem("bmh_lang", lang); } catch (_) {}
+      renderGate();
+    });
+
+    drawWave(8, false);
+    renderGate();
+
+    // One-shot RAM handoff from [Q] Terminal ONLY if all 5 seals are genuinely unlocked
+    try {
+      const savedRamKey = sessionStorage.getItem("bmh_crisol_ram");
+      sessionStorage.removeItem("bmh_crisol_ram");
+      const { arr, hOk } = readSeals();
+      if (savedRamKey && arr.every(Boolean) && hOk) {
+        sha256Hex(savedRamKey).then(h => {
+          if (h === EMBER_HASH) unlockWithFourBytes(savedRamKey, false);
+        });
+      }
+    } catch (_) {}
+
+    // Volatile RAM guarantee: purge decrypted DOM & session handoff on tab exit/reload
+    window.addEventListener("pagehide", () => {
+      try { sessionStorage.removeItem("bmh_crisol_ram"); } catch (_) {}
+      decryptedData = null;
+      const contentEl = document.getElementById("crisolContent");
+      if (contentEl) contentEl.innerHTML = "";
+    });
+  </script>
+</body>
+</html>
